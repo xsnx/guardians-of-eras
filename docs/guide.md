@@ -1,153 +1,145 @@
-# Стражи эпох · Руководство по игре 1.0
+# Guardians of Eras · Field guide
 
-[К проекту](../README.md) · [Выбор карты](screenshots/maps.png) · [Разведка](screenshots/scout.png)
+[Project](../README.md) · [Maps](screenshots/maps.png) · [Scout](screenshots/scout.png)
 
-## Управление
+## Controls and tactics
 
-1. Нажмите на каменную площадку с плюсом и выберите башню внизу. Можно и наоборот. Панель показывает три башни вашей эпохи. Кнопка «Все башни» ставит бой на паузу и открывает каталог всех двенадцати типов. Через каталог можно строить башни из прежних эпох.
-2. Запустите волну. Башни автоматически атакуют врагов в пределах досягаемости с учётом выбранного приоритета. Строить и улучшать можно и во время боя.
-3. Коснитесь башни, чтобы увидеть радиус, изучить навык, сменить эпоху или продать постройку. При продаже возвращается 70% затрат с округлением вниз.
-4. Побеждайте врагов ради монет. После каждой волны начисляется награда за оборону. Каждую четвёртую волну замыкает голем. Исключения составляют 36-я и 44-я волны, где он ведёт отряд. На 30-й и 50-й волнах выходят несколько големов. Каждый прорыв голема снимает 5 очков прочности.
-5. Нажмите на название эпохи для просмотра правил или откройте паузу в правом верхнем углу. При сворачивании приложения прогресс сохраняется. Кнопка ×1 переключает скорость боя.
+1. Tap a site marked **+** and select a tower, or pick a tower first. The bottom panel shows the three designs from your current age. **All towers** pauses combat and opens every unlocked design.
+2. Start the wave. Towers fire automatically at enemies in range. You can build and upgrade during combat unless you want to complete the Repairs objective.
+3. Tap a tower to see its range, change its target priority, buy a skill or move it to a new age. Selling a tower refunds 70% of the investment, rounded down.
+4. Defeat enemies to earn coins and collect a reward after each wave. A golem usually closes every fourth wave. On waves 36 and 44 it leads the group. Each golem that reaches the gate costs 5 castle health.
+5. Tap the age name for the rules. Use the top-right button to pause, save or switch languages. Tap ×1 to change the battle speed. The game saves automatically when you leave it.
 
-Увеличьте карту лупой или разведите два пальца. Перемещайте увеличенную карту одним пальцем. Повторное нажатие лупы возвращает общий вид.
+Pinch or tap the magnifier to zoom. Drag to pan, then tap the magnifier again to fit the map.
 
-- **Разведка** показывает количество и типы врагов на каждом подходе. Во время боя нажмите на номер волны, чтобы открыть сводку.
-- **Оборона перевалов.** На оранжевых утёсах башни наносят на 25% больше урона. Голубые высоты увеличивают дальность на 30%. На центральной высоте можно прикрыть обе дороги одной башней.
-- **Оборона слияния.** Ледник замедляет врагов, а Онагр наносит замедленным или замороженным целям на 50% больше урона. Когда враги сбиваются в группу, используйте Теслу или Резонатор.
-- **Приоритет целей.** Нажмите на башню и переключайте «Цель». Доступны автоматический выбор, ближайшие к воротам, самые быстрые, самые сильные и самые слабые по текущему здоровью. Резонатор всегда поражает всех вокруг.
-- **Боевой приказ** можно отдать один раз за волну. «Залп» удваивает скорость стрельбы на 6 секунд, «Стужа» останавливает врагов на 4 секунды, «Дозор» увеличивает дальность на 50% на 9 секунд. Пока выбираете приказ, бой стоит на паузе.
+- **Scout** shows the enemies on each route. Tap the wave number during battle to see the report.
+- **High ground** gives 30% more range. Orange cliffs increase damage by 25%. A single tower on a central hill can cover two roads.
+- **Junctions** are good places for Glacier and Onager. The first slows groups and the second hits slowed or frozen targets harder.
+- **Target priority** can be automatic, closest to the gate, fastest, strongest or weakest. Resonator always hits all enemies in range.
+- **Battle orders** are limited to one per wave. Volley doubles attack speed for 6 seconds. Deep Freeze stops all enemies for 4 seconds. Watch extends range by 50% for 9 seconds. Combat pauses while you choose.
 
-## Башни и эпохи
+## Towers and ages
 
-| С волны | Эпоха | Массовый урон | Замедление | Пробитие |
+Prices are in coins. Each column is an upgrade path through the ages.
+
+| First wave | Age | Area damage | Slow | Piercing |
 |---|---|---|---|---|
-| 1 | Древний мир | Онагр · 85 | Ловчий · 70 | Ястреб · 60 |
-| 5 | Средневековье | Миазма · 135 | Ледник · 105 | Баллиста · 120 |
-| 9 | Электричество | Резонатор · 215 | Тесла · 190 | Рельсотрон · 225 |
-| 13 | Будущее | Сверхновая · 310 | Вихрь · 245 | Гелиос · 290 |
+| 1 | Ancient | Onager · 85 | Trapper · 70 | Hawk · 60 |
+| 5 | Middle Ages | Miasma · 135 | Glacier · 105 | Ballista · 120 |
+| 9 | Electric | Resonator · 215 | Tesla · 190 | Railgun · 225 |
+| 13 | Future | Supernova · 310 | Vortex · 245 | Helios · 290 |
 
-- **Древний мир.** Онагр наносит на 50% больше урона замедленным или замороженным целям. Ловчий набрасывает сеть на группу. Стрела Ястреба пронзает две цели.
-- **Средневековье.** Облако Миазмы отравляет группу и блокирует лечение. Ледник снижает скорость на 40%. Баллиста пробивает три цели и наносит на 50% больше урона оркам.
-- **Электричество.** Резонатор бьёт всех вокруг себя. Тесла замедляет до трёх врагов цепной молнией. Рельсотрон простреливает до четырёх целей.
-- **Будущее.** Сверхновая взрывается у самого сильного врага и наносит двойной урон големам. Вихрь отбрасывает и замедляет группу. Гелиос пробивает до пяти целей, нагреваясь при удержании основной цели.
+- **Ancient** — Onager deals 50% extra damage to slowed or frozen targets. Trapper nets groups. Hawk fires through two targets.
+- **Middle Ages** — Miasma poisons groups and blocks healing. Glacier slows by 40%. Ballista pierces three targets and deals 50% extra damage to orcs.
+- **Electric** — Resonator hits all enemies around it. Tesla chains lightning through three targets and slows them. Railgun hits up to four in a line.
+- **Future** — Supernova strikes the strongest target and deals double damage to golems. Vortex pushes groups back and slows them. Helios hits up to five targets and gains damage while firing at the same enemy.
 
-В начале волн **5, 9 и 13** открываются новые модели. На свободной площадке можно сразу построить любую из трёх башен текущего периода. Чтобы улучшить существующую, нажмите на неё, откройте «Эпохи», выберите модель и подтвердите покупку. Стрелка у основания подсказывает, что открыта следующая модель. Золотая стрелка означает, что монет хватает на следующий переход.
+New designs unlock on waves 5, 9 and 13. Select a tower and open **Ages** to [upgrade an existing weapon](screenshots/evolution.png). An arrow at the base indicates a new model is available. A gold arrow means you can afford it.
 
-Башня переходит вперёд по своему ряду. Можно пропустить открытые эпохи. Место, усиление площадки, уровень, навыки и приоритет цели сохранятся. Доплата равна разнице между полными ценами башен одного уровня, включая навыки. Например, на первом уровне переход от «Ястреба» к «Баллисте» стоит 60 монет, а при двух купленных навыках стоит 210 монет. Смена эпохи не уменьшает число доступных улучшений. Во время боя она нарушает условие задачи «Ремонт».
+You can skip unlocked ages within a column. The tower keeps its site bonus, level, skills and targeting. You pay the difference in total cost between the two towers at the same level. Hawk to Ballista costs 60 coins at level 1 or 210 with two upgrades. Changing age during combat breaks the Repairs objective.
 
-[Смена эпохи](screenshots/evolution.png) · [Древо навыков](screenshots/skills.png) · [Перераспределение](screenshots/reassign.png)
+### Skills
 
-### Как улучшить башню
+Open [Skills](screenshots/skills.png) and choose a path. You can mix all three paths. Colored diamonds show the ranks already learned. Between waves, use [Reassign for free](screenshots/reassign.png) to redistribute purchased ranks. Each tap assigns one rank. Assign them all and tap **Save skills**. Reset clears the draft and Cancel leaves the tower unchanged.
 
-Коснитесь башни и нажмите «Навыки». Выберите одну из трёх веток и подтвердите покупку. Меню ставит бой на паузу. Каждая покупка добавляет один ранг выбранного навыка. Например, [два ранга урона по группе, один замедления и два пробития](screenshots/skills.png) дают взрыв с 55% урона в радиусе 143, замедление на 30% на 1,8 с для «Ястреба» и ещё две цели на линии огня. Цветные ромбы под башней показывают изученные навыки.
+Towers start at level 1. Five upgrades bring them to level 6. The upgrades cost 1, 1.5, 2, 2.5 and 3 times the base price, rounded down. At max level, range increases by 30%, the firing interval drops by 20% and base damage is multiplied by 8.2 before skills and rounding.
 
-Чтобы поменять тактику между волнами, нажмите «Перераспределить бесплатно». Каждое нажатие на ветку добавляет один ранг в предварительном варианте. Назначьте все оплаченные ранги и нажмите «Сохранить навыки». Кнопка «Сначала» очищает предварительный вариант. «Отмена» оставляет башню без изменений.
-
-Башня строится на уровне 1. Пять улучшений повышают её до уровня 6. Они стоят соответственно 1, 1,5, 2, 2,5 и 3 базовых цены постройки с округлением вниз. Дальность на максимуме без других бонусов растёт на 30%, интервал между выстрелами сокращается на 20%, базовый урон умножается на 8,2 до применения навыков и округления.
-
-| Ветка | После первого улучшения | После пятого |
+| Path | Rank 1 | Rank 5 |
 |---|---|---|
-| Массовый урон | Дополнительный взрыв с 40% урона в радиусе 114 | Ещё 100% урона в радиусе 230 |
-| Замедление | Снижение скорости на 30% на 1,8 с или усиление собственного замедления | На 70% на 3 с, у башен с врождённым замедлением на 80% |
-| Пробитие | +18% урона, ещё одна цель в ряд и 20% пробития брони | +90% урона, ещё пять целей в ряд и 100% пробития брони |
+| Area damage | Extra blast at 40% damage in radius 114 | Extra 100% in radius 230 |
+| Slow | 30% for 1.8 s or a boost to an existing slow | 70% for 3 s, or 80% with a native slow |
+| Piercing | +18% damage, 1 extra target, 20% armor penetration | +90% damage, 5 extra targets, 100% armor penetration |
 
-Каждый ранг пробития снимает пятую часть защиты скарабея. После первого ранга панцирь поглощает 24% вместо 30%. Все башни ряда «Ястреба» изначально обходят панцирь. Вдобавок каждый ранг пробития даёт всем башням ещё 5% урона по огненным титанам и по оркам во время «Тяжёлой пехоты».
+Each Piercing rank removes a fifth of the scarab’s protection. Its shell absorbs 24% after one rank instead of 30%. The Hawk line bypasses the shell from the start. Each rank also adds 5% damage against fire titans and orcs during Heavy Infantry.
 
-## Бонусы после голема
+## Golem rewards
 
-После каждой четвёртой волны с 4-й по 48-ю, а также после 30-й выберите один бонус. Всего за поход можно получить 13 бонусов. Каждый действует **со следующей волны до конца 50-й включительно**. Повторные бонусы складываются. Например, если выбрать «Тактику» после 4-й и 8-й волн, урон всех башен вырастет на 15% на волнах 5–8 и на 30% на волнах 9–50, если больше не выбирать этот бонус.
+Pick a bonus after every fourth wave from 4 through 48, and after wave 30. You can earn 13 bonuses. They stack and apply to all following waves, including wave 50. For example, picking Tactics after waves 4 and 8 gives +15% damage on waves 5–8 and +30% from wave 9 onward.
 
-| Бонус | При каждом выборе | На всех последующих волнах |
+| Bonus | Immediate reward | Lasting effect |
 |---|---|---|
-| Тактика | — | +15% к урону всех башен |
-| Оптика | — | +10% к дальности всех башен |
-| Торговля | 160 монет сразу | +20 монет за каждую отбитую волну |
+| Tactics | — | +15% damage for all towers |
+| Optics | — | +10% range for all towers |
+| Trade | 160 coins | +20 coins for each wave cleared |
 
-Бонусы распространяются и на башни, построенные позже. Под названием эпохи видны суммарные прибавки. Нажмите на эту строку, чтобы приостановить бой и посмотреть подробности и награду за оборону с учётом «Торговли».
+New towers receive all earned bonuses. Tap the totals below the age name to pause and inspect the breakdown.
 
-## Противники и сложность
+## Enemies and difficulty
 
-В игре восемь типов врагов. К гоблинам, лисам, оркам и големам постепенно присоединяются ещё четыре противника. Коснитесь портрета в разведке, чтобы увидеть здоровье на выбранной волне, награду и совет по обороне.
+Goblins, foxes, orcs and golems are joined by four more enemy types. Inspect a portrait in Scout to see the health, bounty and counters for that wave.
 
-| Первая волна | Противник | Способность | Как защититься |
+| First wave | Enemy | Ability | Counter |
 |---|---|---|---|
-| 6 | Скарабей | Панцирь поглощает 30% урона от обычных попаданий | Оружие ряда «Ястреба» и периодический урон ядом обходят панцирь. Остальные башни могут ослабить его навыком пробития |
-| 11 | Ледяной волк | Быстро бежит, замедления вдвое слабее | Выберите цель «Быстрые». Приказ «Стужа» полностью остановит стаю |
-| 17 | Шаман | Раз в 2 секунды восстанавливает союзникам рядом 5% здоровья. Эффекты нескольких шаманов не складываются | Отравленный шаман теряет способность лечить. Отравленный союзник не получает лечения |
-| 26 | Огненный титан | Не поддаётся отбрасыванию и снимает 3 очка прочности замка при прорыве | Используйте замедление и сосредоточьте огонь Гелиоса на сильных врагах |
+| 6 | Scarab | Shell absorbs 30% of direct damage | Use piercing weapons or poison |
+| 11 | Ice Wolf | Fast, halves slow effects | Target the fastest and use Deep Freeze |
+| 17 | Shaman | Heals nearby allies by 5% every 2 s | Poison blocks healing |
+| 26 | Fire Titan | Ignores knockback and costs 3 health at the gate | Invest in Piercing |
 
-| Сложность | Здоровье врагов | Интервал выхода | Врагов на 50-й волне | На «Вратах бури» |
+| Difficulty | Enemy health | Spawn interval | Final wave | Storm Gates finale |
 |---|---|---|---|---|
-| Лёгкая | 80% | 115% | 69 | 70 |
-| Обычная | 100% | 100% | 78 | 79 |
-| Сложная | 125% | 85% | 87 | 88 |
+| Easy | 80% | 115% | 69 | 70 |
+| Normal | 100% | 100% | 78 | 79 |
+| Hard | 125% | 85% | 87 | 88 |
 
-На первой волне выходят девять гоблинов. Каждая следующая добавляет одного бойца и повышает базовое здоровье. С 6-й волны каждые пять волн отряд получает ещё 1, 2 или 3 бойцов в зависимости от сложности. В финале на «Вратах бури» три голема, на остальных картах два. С 31-й волны чаще встречаются ледяные волки, на 36-й к ним присоединяются дополнительные скарабеи, а на 41-й приходят подкрепления титанов. На волнах «Авангард» сохранён особый порядок атаки.
+The first wave has nine goblins. Each wave adds one enemy and increases base health. From wave 6, every five waves add 1, 2 or 3 more enemies depending on difficulty. Extra wolves arrive from wave 31, scarabs from wave 36 and titans from wave 41.
 
-## Карты и тактика
+## Maps
 
-В левом столбце одна дорога, в правом две. «Врата бури» и «Солнечный храм» расположены под ними. В таблице приведены стартовый запас монет и награда за оборону без учёта бонусов.
+The left column shows single roads and the right column shows two-road maps. Storm Gates and Sun Temple are below them. Rewards exclude bonuses.
 
-| Карта | Площадок | Подходы | Стартовый запас | За волну |
+| Map | Sites | Approach | Starting coins | Wave reward |
 |---|---:|---|---:|---:|
-| Долина | 10 | Одна дорога с двумя поворотами | 120 | 30 |
-| Янтарный лес | 11 | Три длинных прямых участка с широкими петлями | 140 | 30 |
-| Ледяной каньон | 13 | Вход справа, частые повороты до замка слева | 140 | 30 |
-| Пески оазиса | 13 | Спираль к замку в центре | 150 | 30 |
-| Аметистовая чаща | 14 | Дорога с востока проходит между рядами башен | 145 | 30 |
-| Два перевала | 20 | Две дороги сходятся в центре поля | 180 | 50 |
-| Лагуна | 14 | После слияния дорога петляет к левому берегу | 205 | 50 |
-| Кальдера | 12 | На двух высотах можно перекрыть общий участок | 215 | 50 |
-| Сад сакуры | 15 | Раннее слияние и длинный путь к правому флангу | 195 | 50 |
-| Лунный разлом | 16 | Две дороги сходятся у ворот, укрепляйте оба фланга | 225 | 50 |
-| Врата бури | 17 | Три дороги, короткий путь по центру | 180 | 70 |
-| Солнечный храм | 30 | Две дороги между алтарями и террасами | 225 | 50 |
+| Valley | 10 | One road with two bends | 120 | 30 |
+| Amber Forest | 11 | Three long straights with broad loops | 140 | 30 |
+| Ice Canyon | 13 | Right entrance, frequent turns to the left | 140 | 30 |
+| Oasis Dunes | 13 | Spiral toward the center | 150 | 30 |
+| Amethyst Grove | 14 | Eastern road between tower rows | 145 | 30 |
+| Twin Passes | 20 | Two roads meet in the center | 180 | 50 |
+| Lagoon | 14 | Winding path to the left bank after the junction | 205 | 50 |
+| Caldera | 12 | Two hills overlooking a shared path | 215 | 50 |
+| Cherry Garden | 15 | Early junction and long right flank | 195 | 50 |
+| Lunar Rift | 16 | Paths meet at the gate, cover both sides | 225 | 50 |
+| Storm Gates | 17 | Three roads with a short center route | 180 | 70 |
+| Sun Temple | 30 | Two roads through altars and terraces | 225 | 50 |
 
-### Солнечный храм
+### Sun Temple
 
-Откройте «Выбор карты» и нажмите на нижнюю карточку «Солнечный храм». Две дороги огибают храм с разных сторон, проходят через ряды башен и соединяются перед замком. На старте у вас 225 монет и «Ястреб» на обычной площадке над развилкой.
+Two roads circle the temple and join before the castle. Your Hawk starts on an ordinary site above the fork. The center has three gold altars with +30% damage and six turquoise terraces with +20%. The other 21 sites are ordinary. Site bonuses persist after selling a tower and multiply with Tactics.
 
-Из 30 площадок 21 обычная и 9 усиленных. Середину занимают три золотых алтаря с **+30% к урону**. По обе стороны от них стоят шесть бирюзовых террас с **+20% к урону**. На этих местах можно построить любую открытую башню. Бонус площадки сохраняется после продажи и умножается на усиление от «Тактики». Итоговый урон округляется до целого.
+An Onager on a central altar can cover both roads. Add Trappers on the terraces. Later, scout the golem’s route and reinforce that flank.
 
-С центральных алтарей башня может стрелять по обеим дорогам. В начале поставьте здесь Онагр, а на террасах расположите Ловчих. На поздних волнах проверьте в разведке, с какой стороны идёт голем, и укрепите этот фланг.
+### Storm Gates
 
-### Врата бури
+The main force attacks from the left on wave 1, the top on wave 2 and the right on wave 3. This cycle repeats. The center road is shorter. From wave 13, spawn intervals are 25% shorter than on other maps. On waves 30 and 50, golems enter from the left and right before the one at the top. They can reach the castle together.
 
-Выберите карточку над «Солнечным храмом». К замку ведут три дороги. Главный отряд идёт слева на первой волне, сверху на второй, справа на третьей. Затем порядок повторяется. Центральная дорога короче. На флангах враги проходят больше поворотов.
+Cover the left road and final junction early. Use both blue hills to cover the center and flanks. Keep a site free for Supernova before the last wave.
 
-С 13-й волны интервал между выходами врагов на 25% короче, чем на остальных картах. На 30-й и 50-й волнах големы выходят сначала слева и справа, затем сверху. Они могут подойти к замку почти одновременно. Разведка на 50-й волне показывает все три отряда.
+## Objectives and wave conditions
 
-В начале полезно прикрыть левую дорогу и развилку перед замком. Две голубые высоты над развилкой позволяют обстреливать центр и фланги. Перед финалом оставьте место для «Сверхновой».
+Use the arrows in [Scout](screenshots/scout.png) to preview later waves. The numbered shortcuts preview waves 10, 20, 30, 40 and 50. You can select one optional objective before the current wave. Tap it again to deselect. Failure only removes the bonus reward.
 
-## Задачи и условия волн
-
-В разведке стрелками можно посмотреть все оставшиеся волны. Кнопки 10, 20, 30, 40 и 50 открывают прогноз соответствующей волны. Они доступны до 40-й волны включительно и не позволяют пропускать бои. На экране текущей волны до старта можно выбрать одну задачу. Повторное нажатие снимает выбор. Нарушение условия отменяет только дополнительную награду. Задачи действуют одну волну.
-
-| Задача | Условие | Награда за успешную оборону |
+| Objective | Requirement | Reward |
 |---|---|---|
-| Без потерь | Не пропустить врагов | 30 монет |
-| Без приказа | Не применять боевой приказ | 45 монет |
-| Ремонт | Во время боя не строить, не улучшать и не продавать башни | До 2 очков прочности, максимум 15 |
+| No breaches | Let no enemies through | 30 coins |
+| No orders | Use no battle order | 45 coins |
+| Repairs | Do not build, upgrade or sell during combat | Restore up to 2 health, capped at 15 |
 
-| Условие | Волны | Особенности |
+| Condition | Waves | Effect |
 |---|---|---|
-| Ясно | 1, 4, 16 | Обычные условия |
-| Рывок | 2, 14, 22, 29, 37, 46 | Скорость лис выше на 15% |
-| Плотный строй | 3, 8, 18, 25, 31, 42 | Враги идут группами по четыре. Помогает урон по площади |
-| Туман | 5, 11, 19, 26, 34, 43 | Дальность башен ниже на 12%. Высоты и «Дозор» отменяют штраф |
-| Гололёд | 6, 12, 23, 41 | Ледник замедляет на 3 секунды |
-| Тяжёлая пехота | 7, 13, 21, 27, 45 | У орков на 25% больше здоровья. За каждого дают ещё 5 монет |
-| Гроза | 9, 15, 20, 28, 32, 48 | Тесла и Резонатор наносят на 35% больше урона. Цепная молния бьёт до 4 целей |
-| Живой источник | 10, 17, 24, 38 | Каждые 2 секунды враги восстанавливают 3% здоровья. Яд блокирует лечение |
-| Авангард | 33, 39, 47 | Первыми выходят орки, затем гоблины. Быстрые лисы замыкают отряд |
-| Натиск | 35, 40, 49 | В последней трети волны интервал выхода врагов сокращается вдвое. Сохраните «Стужу» для конца волны |
-| Таран | 36, 44 | Голем выходит первым. «Сверхновая» с приоритетом «Сильные» поможет разбить его до подхода основной группы |
-| Два голема | 30, 50 | На картах с одной или двумя дорогами один босс выходит в середине, второй в конце |
-| Три голема | 30, 50 | Только на «Вратах бури». На каждой дороге появляется босс |
+| Clear | 1, 4, 16 | Standard rules |
+| Rush | 2, 14, 22, 29, 37, 46 | Foxes move 15% faster |
+| Tight formation | 3, 8, 18, 25, 31, 42 | Groups of four are vulnerable to area damage |
+| Fog | 5, 11, 19, 26, 34, 43 | Range −12% unless on high ground or using Watch |
+| Black ice | 6, 12, 23, 41 | Glacier slows for 3 seconds |
+| Heavy infantry | 7, 13, 21, 27, 45 | Orcs gain 25% health and give 5 extra coins |
+| Storm | 9, 15, 20, 28, 32, 48 | Tesla and Resonator gain 35% damage. Lightning hits four targets |
+| Healing spring | 10, 17, 24, 38 | Enemies heal 3% every 2 seconds unless poisoned |
+| Vanguard | 33, 39, 47 | Orcs lead, then goblins, then fast foxes |
+| Surge | 35, 40, 49 | The final third spawns twice as fast |
+| Battering ram | 36, 44 | A golem leads. Aim Supernova at the strongest target |
+| Two golems | 30, 50 | On one- and two-road maps, one arrives midway and one at the end |
+| Three golems | 30, 50 | Storm Gates only, one on each road |
 
-## Настройки
+## Settings
 
-На паузе нажмите «Включить 3D» для перехода к объёмным башням. Кнопка «Включить рисунок» возвращает рисованное оформление. Оба режима используют одни и те же параметры боя.
-
-Звук можно переключить в главном меню и на паузе. Настройка сохраняется для всех походов. Игра воспроизводит выстрелы, предупреждения и сигналы одним стереопотоком. Если воспроизведение остановилось, игра автоматически пересоздаёт аудиовыход. Чтобы перезапустить звук вручную, на паузе выключите его и снова включите.
+Open the pause menu to switch between illustrated and 3D towers without changing the combat rules. Sound can be toggled from the home screen and during a pause. The game mixes shots and alerts into a single stereo stream and tries to restart a stalled output. Toggle sound off and on to restart it manually.

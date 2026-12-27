@@ -50,25 +50,25 @@ private object Fork {
     ).map { (x,y) -> Point(x*SCALE,y*SCALE) }
 }
 
-enum class Field(val title: String, val scale: Float, val pads: List<Point>,
+enum class Field(val titleId: Int, val scale: Float, val pads: List<Point>,
                  val roads: List<List<Point>>, val firstSlot: Int, val treasury: Int,
                  private val bonuses: Map<Int,Terrain> = emptyMap()) {
     // Ordinals are part of the save format. Append new fields at the end.
-    VALLEY("Долина", 1f, Valley.pads, listOf(Valley.road), 4, 120),
-    FORK("Два перевала", Fork.SCALE, Fork.pads, Fork.roads, 10, 180,
+    VALLEY(R.string.valley, 1f, Valley.pads, listOf(Valley.road), 4, 120),
+    FORK(R.string.twin_pass, Fork.SCALE, Fork.pads, Fork.roads, 10, 180,
         mapOf(2 to Terrain.RIDGE, 4 to Terrain.RIDGE, 3 to Terrain.LOOKOUT, 16 to Terrain.LOOKOUT)),
-    AUTUMN("Янтарный лес", Regions.autumn),
-    ICE("Ледяной каньон", Regions.ice),
-    DUNES("Пески оазиса", Regions.dunes),
-    AMETHYST("Аметистовая чаща", Regions.amethyst),
-    LAGOON("Лагуна", Regions.lagoon),
-    EMBER("Кальдера", Regions.ember),
-    SAKURA("Сад сакуры", Regions.sakura),
-    MOON("Лунный разлом", Regions.moon),
-    STORMGATE("Врата бури", Regions.stormgate),
-    TEMPLE("Солнечный храм", Regions.temple);
+    AUTUMN(R.string.amber, Regions.autumn),
+    ICE(R.string.canyon, Regions.ice),
+    DUNES(R.string.dunes, Regions.dunes),
+    AMETHYST(R.string.amethyst, Regions.amethyst),
+    LAGOON(R.string.lagoon, Regions.lagoon),
+    EMBER(R.string.caldera, Regions.ember),
+    SAKURA(R.string.sakura, Regions.sakura),
+    MOON(R.string.rift, Regions.moon),
+    STORMGATE(R.string.storm_gate, Regions.stormgate),
+    TEMPLE(R.string.sun_temple, Regions.temple);
 
-    private constructor(title: String, region: Region) : this(title,region.scale,region.slots,
+    private constructor(title: Int, region: Region) : this(title,region.scale,region.slots,
         region.roads,region.first,region.coins,region.terrain)
 
     val width get() = 1122f * scale
@@ -81,24 +81,24 @@ enum class Field(val title: String, val scale: Float, val pads: List<Point>,
     fun terrain(slot: Int) = bonuses[slot] ?: Terrain.PLAIN
 }
 
-enum class Terrain(val label: String, val power: Float, val reach: Float) {
-    PLAIN("", 1f, 1f),
-    RIDGE("Утёс +25% урона", 1.25f, 1f),
-    LOOKOUT("Высота +30% дальности", 1f, 1.30f),
-    ALTAR("Алтарь +30% урона", 1.30f, 1f),
-    TERRACE("Терраса +20% урона", 1.20f, 1f);
+enum class Terrain(val labelId: Int, val power: Float, val reach: Float) {
+    PLAIN(0, 1f, 1f),
+    RIDGE(R.string.ridge, 1.25f, 1f),
+    LOOKOUT(R.string.lookout, 1f, 1.30f),
+    ALTAR(R.string.altar, 1.30f, 1f),
+    TERRACE(R.string.terrace, 1.20f, 1f);
 
     val badge = "+${((max(power,reach) - 1f)*100).roundToInt()}%"
 }
 
-enum class Priority(val title: String) {
-    AUTO("Авто"), FIRST("Ближе к воротам"), FAST("Быстрые"), STRONG("Сильные"), WEAK("Слабые")
+enum class Priority(val titleId: Int) {
+    AUTO(R.string.auto_target), FIRST(R.string.first_target), FAST(R.string.fast_target), STRONG(R.string.strong_target), WEAK(R.string.weak_target)
 }
 
-enum class Order(val title: String, val seconds: Float, val effect: String) {
-    RALLY("Залп", 6f, "Башни стреляют вдвое чаще на 6 секунд"),
-    FREEZE("Стужа", 4f, "Все враги замирают на 4 секунды"),
-    REACH("Дозор", 9f, "Радиус всех башен растёт на 50% на 9 секунд")
+enum class Order(val titleId: Int, val seconds: Float, val effectId: Int) {
+    RALLY(R.string.volley, 6f, R.string.volley_desc),
+    FREEZE(R.string.freeze, 4f, R.string.freeze_desc),
+    REACH(R.string.watch, 9f, R.string.watch_desc)
 }
 
 data class Arrival(val mob: Mob, val lane: Int)

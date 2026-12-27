@@ -1,17 +1,17 @@
-# Иллюстрации для «Стражей эпох» 1.0
+# Guardians of Eras · Illustration sources
 
-Все шесть оригиналов созданы встроенным инструментом ImageGen и сохранены в ресурсах приложения. Для башен, окружения и противников включён прозрачный фон. При отрисовке портретов игра отсекает полупрозрачную дымку по альфа-каналу. Миниатюры 12 карт получены рендером игровых сцен.
+The six original images below were generated with ImageGen. The game uses transparent backgrounds for towers, scenery and enemies. The portrait renderer filters translucent haze using the alpha channel. All twelve map thumbnails were rendered from in-game scenes.
 
-[Исходная папка](../app/src/main/res/drawable-nodpi) содержит иллюстрации и файлы `realm0.png` – `realm11.png` для экрана выбора карт. Ниже приведены исходные запросы.
+The [drawable directory](../app/src/main/res/drawable-nodpi) includes the artwork and map previews from `realm0.png` through `realm11.png`. The original prompts are reproduced below.
 
-## [Обложка](../app/src/main/res/drawable-nodpi/citadel.png)
+## [Cover](../app/src/main/res/drawable-nodpi/citadel.png)
 
 ```text
 Use case: illustration-story. A single magnificent, full-bleed vertical 9:19 premium mobile fantasy strategy game's cover illustration. Absolutely NO lettering, NO numbers, NO logos or HUD, NO border. It's the actual full-screen background. Original hand-painted adventure book gouache illustration, with exquisitely drawn tapered sepia ink contours, expressive hatching and irregular visible confident brush marks. Dramatic luminous atmospheric perspective and a deeply dimensional environment like a lavish traditional animated film key background. Epic scale, detailed, atmospheric, NOT vector, NOT low-poly or 3D, NO plastic toys, NO miniatures.
 Composition is vital. Leave TOP QUARTER calm dark deep midnight cobalt and petrol blue dusk sky with a few stars behind a future gold title, no tower in this area. Middle 50% is the focal panorama. Center a magnificent pale weathered stone citadel rising on a rocky precipice over a waterfall gorge. Extremely readable strong silhouette of tall clustered slender turrets crowned by steep peacock-blue slate roofs, golden ornaments, great amber-lit arched gate, flying long crimson pennants catching the wind. Its tallest spire at 28% height of canvas. Golden dusk light cuts across the castle's west side, deep cool blue violet shadows. An old arched stone bridge leads toward its gate, glowing lamps and a pair of ancient magical sentry watchtowers with blue glowing energy crystals guard the bridge at the flanks. Mountain ranges lost in rose and apricot mist far behind, a golden sunset break in the clouds behind the castle. Ochre autumn trees, deep green pines and layered steep cliffs. Calm corners of curling hand-painted clouds. Lower quarter should fade to very dark rich evergreen and indigo foreground pine silhouettes, a few floating golden sparks, as space for game controls. No large figures. Painterly texture throughout. Deliver an elegant, evocative work of art in its own right.
 ```
 
-## [Материалы](../app/src/main/res/drawable-nodpi/pigments.png)
+## [Materials](../app/src/main/res/drawable-nodpi/pigments.png)
 
 ```text
 Use case: stylized-concept texture sheet. PERFECT SQUARE IMAGE. A precise 2 by 2 square tile grid (four independent texture samples), touching at exact center x=50%, y=50%, no borders or margin. Full bleed painted TEXTURE ATLAS for a fantasy strategy video game, art-directed by a fine traditional gouache illustrator. STRICTLY ORTHOGRAPHIC FLAT SURFACE MAPS. No perspective, no horizons, no words. Every quadrant is a seamless, tileable albedo texture of a different material, with a matching illustrated storybook style, prominent sweeping handmade opaque strokes, inky crevices, warm sharp painted edge lights, beautiful broken color. Rich nuanced confident broad shapes designed to read from a distance. Even light throughout.
@@ -22,7 +22,7 @@ BOTTOM RIGHT quarter: an all-over, uniform mid-gray brush texture of overlapping
 FOUR materials only, each must completely fill its quadrant corner to corner. No bevel, no framing, no labels, no UI, no 3D render.
 ```
 
-## [12 башен](../app/src/main/res/drawable-nodpi/bastions.png)
+## [Twelve towers](../app/src/main/res/drawable-nodpi/bastions.png)
 
 ```text
 Use case: stylized-concept. A professional fantasy game sprite atlas, TRANSPARENT background. Wide 4:3 landscape image deliberately formatted as exactly FOUR equally spaced columns by THREE equally spaced rows. 12 meticulously hand illustrated full fantasy tower-defense buildings centered in invisible equal square cells, one per cell. Fully isolated with equally sized empty gaps around, no touching, no cast shadows, only each building with its own small circular rocky plinth. Each full silhouette fits inside its cell including all tips. All seen from the same three-quarter slightly elevated isometric in-game view. Design language of a lavish epic fantasy graphic novel, confident sepia pen outlines, dramatic inky carved shadows, richly hand-painted opaque gouache brushwork with luminous jewel accents, golden light raking over weathered timber, wrought bronze and hewn stone. Large bold distinguishing weapons and different silhouettes that read at small size. NO text, NO boxes or gridlines, no labels, no UI, no plastic, no 3D rendering, no toys.
@@ -32,7 +32,7 @@ BOTTOM row left to right: 1. a heavy dark steel railgun turret with two long par
 The 4 x 3 arrangement must be rigid and precise, equally spaced even rows and columns. True transparent background.
 ```
 
-## [Окружение](../app/src/main/res/drawable-nodpi/woodland.png)
+## [Landscape](../app/src/main/res/drawable-nodpi/woodland.png)
 
 ```text
 Use case: stylized-concept. A professional fantasy game sprite atlas, TRANSPARENT background. Wide landscape 4:3 image in a rigid grid of FOUR equally spaced columns by THREE equally spaced rows. 12 meticulously hand illustrated full fantasy tower-defense game scenery asset cutouts, centered in invisible equal square cells, one per cell. Fully isolated with equally sized empty gaps around, no touching, no cast shadows. Each full silhouette fits inside its cell including all tips. All seen from the same three-quarter slightly elevated isometric in-game view. Design language of a lavish epic fantasy graphic novel, confident sepia pen outlines, dramatic inky carved shadows, richly hand-painted opaque gouache brushwork with luminous jewel accents, golden light raking over weathered timber, wrought bronze and hewn stone. Beautiful earthy natural colors. Large bold distinguishing silhouettes that read at small size. NO text, NO boxes or gridlines, no labels, no UI, no plastic, no 3D rendering, no toys.
@@ -42,7 +42,7 @@ BOTTOM row left to right: 1. a full pale gray stone medieval castle keep with a 
 The 4 x 3 arrangement must be rigid and precise, equally spaced even rows and columns. True transparent background.
 ```
 
-## [8 противников](../app/src/main/res/drawable-nodpi/bestiary.png)
+## [Eight enemies](../app/src/main/res/drawable-nodpi/bestiary.png)
 
 ```text
 Use case: stylized-concept. A professional fantasy game sprite atlas, TRANSPARENT background. Wide landscape 2:1 image in a rigid grid of FOUR equally spaced columns by TWO equally spaced rows. 8 highly detailed full-body fantasy game character cutouts, centered in invisible equal square cells, one per cell. Fully isolated with equally sized empty gaps around, no touching, no cast shadows. Each full silhouette fits inside its cell including all tips. All facing slightly left to the viewer in a dynamic battle pose at the same three-quarter angle. Design language of a lavish epic fantasy graphic novel, confident sepia pen outlines, dramatic inky carved shadows, richly hand-painted opaque gouache brushwork with luminous jewel accents, golden light raking over weathered timber, wrought bronze, fur and hewn stone. Handsome and powerful distinctive mature creatures, elaborate costumes. Large bold distinguishing silhouettes that read at small size. NO text, NO boxes or gridlines, no labels, no UI, no plastic, no 3D rendering, no toys.
@@ -51,7 +51,7 @@ BOTTOM row left to right: 1. a golden horned scarab beetle with metallic teal ja
 The 4 x 2 arrangement must be rigid and precise, equally spaced even rows and columns. True transparent background.
 ```
 
-## [Страница галереи](../app/src/main/res/drawable-nodpi/codex_page.png)
+## [Gallery page](../app/src/main/res/drawable-nodpi/codex_page.png)
 
 ```text
 Use case: illustration-story. Portrait 1:2, full bleed beautiful hand-painted medieval fantasy game compendium page BACKGROUND, no text whatsoever. A large EMPTY warm luminous light parchment area occupies the middle 50 percent vertically, from y 25% to 73%, all the way across, weathered ivory vellum, mottled stains, ghostly extremely faint cartographic topographic ink contour lines and winding rivers like on an old fantasy map. Faded umber line drawing of faraway tiny spires on mountain ridges on the left and rightmost outer edges of this light middle section. In the center the parchment is pale and nearly blank for a future character cutout. The top 24 percent and bottom 25 percent are framed by smooth very dark desaturated petrol blue almost black heavily textured book cover cloth with delicate thin etched antique gold laurel filigree only at the two upper and bottom corners. The edge transitions between the blue and parchment are organically brushed and ink-splashed. Strong cinematic contrast, premium illustrated fantasy strategy art book. Top and bottom must be dark behind future white type. No frames inside the page, absolutely no human figures, no characters, no centerpiece, no icons, no lettering or labels, no numbers, no text, no writing.

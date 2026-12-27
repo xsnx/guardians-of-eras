@@ -75,36 +75,36 @@ fun GameView.drawGallery() = with(art) {
         box(0f,0f,400f,170f,0f,0x97101f32.toInt(),0)
         box(0f,h-270,400f,270f,0f,0,INK)
     }
-    button(16f,16f,75f,40f,"Назад",size=14f)
+    button(16f,16f,75f,40f,tr(R.string.back),size=14f)
     hit(10f,9f,87f,55f) { back() }
-    button(129f,16f,142f,40f,if(page) "Смотреть в 3D" else "К рисунку",size=14f)
+    button(129f,16f,142f,40f,if(page) tr(R.string.view_3d) else tr(R.string.view_art),size=14f)
     hit(121f,9f,158f,55f) { gallery.illustrated = !page }
     text("${gallery.index+1} / ${gallery.count}",347f,36f,15f,GOLD)
     text(name,200f,96f,33f,GOLD,title=true,maxW=364f)
     val desc=type?.effect ?: checkNotNull(enemy).effect
     text(desc,200f,135f,15f,CREAM,maxW=360f)
     if(page) {
-        val info=if(type!=null) "${eras[type.era]}  ·  ${type.role.title}" else "С волны ${enemy!!.firstWave}  ·  Награда ${enemy.reward} мон."
+        val info=if(type!=null) "${eraName(type.era)}  ·  ${type.role.title}" else tr(R.string.mob_reward, enemy!!.firstWave, enemy.reward)
         box(47f,150f,306f,30f,6f,0xf00c2029.toInt(),edge=BRONZE)
         text(info,200f,165f,14f,GOLD,maxW=284f)
         val tip=enemy?.tip ?: checkNotNull(type).lineage.joinToString(" → ") { it.title }
         text(tip,200f,h-166,14f,MINT,maxW=344f)
     } else if(type!=null) {
-        text("${eras[type.era]}  ·  ${type.role.title}",200f,166f,14f,type.role.color)
-        text(if(gallery.branch==null) "Базовая башня  ·  Поверните пальцем" else "Уровень 6  ·  Все 5 улучшений",200f,h-213,13f,CREAM)
+        text("${eraName(type.era)}  ·  ${type.role.title}",200f,166f,14f,type.role.color)
+        text(if(gallery.branch==null) tr(R.string.base_rotate) else tr(R.string.all_upgrades),200f,h-213,13f,CREAM)
         for(i in 0..3) {
             val x=10f+i*96
             val path=Branch.entries.getOrNull(i-1)
             val color=path?.color ?: GOLD
             val active=path==gallery.branch
             box(x,h-192,92f,39f,10f,if(active) SLATE else NAVY,INK,if(active) color else SLATE,1.6f)
-            text(path?.title ?: "База",x+46,h-173,12f,if(active) color else CREAM,maxW=86f)
+            text(path?.title ?: tr(R.string.base),x+46,h-173,12f,if(active) color else CREAM,maxW=86f)
             hit(x-1,h-197,94f,49f) { gallery.branch=path }
         }
     } else if (enemy != null) {
-        text("С волны ${enemy.firstWave}   ·   Награда ${enemy.reward} мон.",200f,165f,15f,GOLD)
+        text(tr(R.string.mob_reward, enemy.firstWave, enemy.reward),200f,165f,15f,GOLD)
         text(enemy.tip,200f,h-193,15f,MINT,maxW=361f)
-        text("Поверните модель пальцем",200f,h-164,13f,MUTED)
+        text(tr(R.string.drag_rotate),200f,h-164,13f,MUTED)
     }
     for (s in listOf(-1,1)) {
         val x=200+s*152f
@@ -116,15 +116,15 @@ fun GameView.drawGallery() = with(art) {
         if(path==null) {
             sprite(10,166f,h-106,24f)
             text("${type.cost}",207f,h-106,20f,GOLD)
-            text("Доступна с волны ${type.unlockWave}",200f,h-73,15f)
+            text(tr(R.string.unlock_wave, type.unlockWave),200f,h-73,15f)
         } else {
             val sample=Fort(type,0,MAX_LEVEL,branch=path)
-            text(sample.effectText(),200f,h-106,14f,path.color,maxW=232f)
-            text("Урон ${(sample.power*type.damage).roundToInt()}   ·   Радиус ${(type.radius*1.3f).roundToInt()}",
+            text(effectText(sample),200f,h-106,14f,path.color,maxW=232f)
+            text(tr(R.string.damage_range, (sample.power*type.damage).roundToInt(), (type.radius*1.3f).roundToInt()),
                 200f,h-73,14f)
         }
     } else {
-        text("Урон замку",200f,h-105,15f,MUTED)
+        text(tr(R.string.castle_damage),200f,h-105,15f,MUTED)
         text("−${enemy?.loss}",200f,h-74,24f,GOLD)
     }
     for(i in 0 until gallery.count) diamond(200f+(i-(gallery.count-1)/2f)*15,h-28,

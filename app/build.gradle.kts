@@ -12,8 +12,8 @@ android {
         applicationId = "com.example.tower_game"
         minSdk = 26
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 20 // Must also upgrade locally distributed builds through code 19.
+        versionName = "1.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -23,6 +23,12 @@ android {
             optimization {
                 enable = false
             }
+        }
+    }
+    // The in-game picker must work offline even for languages not on the device.
+    bundle {
+        language {
+            enableSplit = false
         }
     }
     compileOptions {

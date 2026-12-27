@@ -6,35 +6,33 @@ const val LAST_WAVE = 50
 const val MAX_LIVES = 15
 const val FUTURE_WAVE = 13
 
-enum class Condition(val title: String, val effect: String, val tip: String) {
-    CLEAR("Ясно", "Обычные условия боя", "Ставьте башни на внутренних поворотах."),
-    RUSH("Рывок", "Лисы бегут на 15% быстрее", "Ловчий замедлит стаю у поворота."),
-    PACK("Плотный строй", "Враги идут тесными группами по четыре", "Онагр поразит всю группу одним выстрелом."),
-    FOG("Туман", "Дальность башен снижена на 12%", "На высотах и при «Дозоре» туман не мешает."),
-    ARMOR("Тяжёлая пехота", "У орков +25% здоровья и +5 монет за победу", "Каждый ранг пробития даёт ещё 5% урона по тяжёлым оркам."),
-    RAIN("Гроза", "Урон Теслы и Резонатора выше на 35%", "Молния Теслы задевает четвёртую цель."),
-    HEAL("Живой источник", "Враги лечатся на 3% каждые 2 секунды", "Яд останавливает лечение. Добивайте слабых."),
-    ICE("Гололёд", "Ледник замедляет на 3 секунды", "Онагр сильнее бьёт по замедленным врагам."),
-    TWINS("Два голема", "Первый голем идёт в середине, второй в конце", "Сверхновая наносит двойной урон боссам."),
-    TRIO("Три голема", "По голему на каждой дороге", "Последний идёт по короткой дороге сверху."),
-    VANGUARD("Авангард", "Сначала идут орки, затем гоблины и лисы", "Когда выйдут лисы, смените цель на «Быстрые»."),
-    SURGE("Натиск", "Последняя треть отряда выходит вдвое чаще", "Приберегите «Стужу» для конца волны."),
-    RAM("Таран", "Голем выходит первым и прикрывает отряд", "Выберите цель «Сильные» для «Сверхновой».")
+enum class Condition(val titleId: Int, val effectId: Int, val tipId: Int) {
+    CLEAR(R.string.clear, R.string.clear_desc, R.string.clear_tip),
+    RUSH(R.string.rush, R.string.rush_desc, R.string.rush_tip),
+    PACK(R.string.pack, R.string.pack_desc, R.string.pack_tip),
+    FOG(R.string.fog, R.string.fog_desc, R.string.fog_tip),
+    ARMOR(R.string.armor, R.string.armor_desc, R.string.armor_tip),
+    RAIN(R.string.storm, R.string.storm_desc, R.string.storm_tip),
+    HEAL(R.string.spring, R.string.spring_desc, R.string.spring_tip),
+    ICE(R.string.icy, R.string.icy_desc, R.string.icy_tip),
+    TWINS(R.string.twins, R.string.twins_desc, R.string.twins_tip),
+    TRIO(R.string.trio, R.string.trio_desc, R.string.trio_tip),
+    VANGUARD(R.string.vanguard, R.string.vanguard_desc, R.string.vanguard_tip),
+    SURGE(R.string.surge, R.string.surge_desc, R.string.surge_tip),
+    RAM(R.string.ram, R.string.ram_desc, R.string.ram_tip)
 }
 
-enum class Objective(val title: String, val requirement: String, val coins: Int, val repair: Int = 0) {
-    WALL("Без потерь", "Не пропустить ни одного врага", 30),
-    SILENCE("Без приказа", "Не применять боевой приказ", 45),
-    REPAIR("Ремонт", "Не строить, не улучшать и не продавать в бою", 0, 2);
-
-    val reward get() = if (repair > 0) "+$repair к замку" else "+$coins монет"
+enum class Objective(val titleId: Int, val requirementId: Int, val coins: Int, val repair: Int = 0) {
+    WALL(R.string.perfect, R.string.perfect_goal, 30),
+    SILENCE(R.string.silent, R.string.silent_goal, 45),
+    REPAIR(R.string.repair, R.string.repair_goal, 0, 2)
 }
 
 // Ordinals are part of the save format. Normal keeps the original storage key.
-enum class Difficulty(val title: String, val hpPercent: Int, val gapPercent: Int, val reinforcements: Int) {
-    EASY("Лёгкая", 80, 115, 1),
-    NORMAL("Обычная", 100, 100, 2),
-    HARD("Сложная", 125, 85, 3);
+enum class Difficulty(val titleId: Int, val hpPercent: Int, val gapPercent: Int, val reinforcements: Int) {
+    EASY(R.string.easy, 80, 115, 1),
+    NORMAL(R.string.normal, 100, 100, 2),
+    HARD(R.string.hard, 125, 85, 3);
 
     fun saveKey(field: Field) = "campaign.${field.name}" + if (this == NORMAL) "" else ".$name"
 }

@@ -5,28 +5,28 @@ import kotlin.math.*
 const val MAX_UPGRADES = 5
 const val MAX_LEVEL = MAX_UPGRADES + 1
 
-enum class Branch(val title:String, val color:Int) {
-    AREA("Массовый урон", 0xffffa75a.toInt()),
-    SLOW("Замедление", 0xff67e9ff.toInt()),
-    PIERCE("Пробитие", 0xfff597ff.toInt())
+enum class Branch(val titleId: Int, val color:Int) {
+    AREA(R.string.area, 0xffffa75a.toInt()),
+    SLOW(R.string.slow, 0xff67e9ff.toInt()),
+    PIERCE(R.string.pierce, 0xfff597ff.toInt())
 }
 
 // The first ten ordinals are part of the v1/v2 save format.
 // Native attacks are independent of the player's later specialization.
-enum class Tower(val title:String, val era:Int, val role:Branch, val cost:Int, val damage:Int,
-                 val radius:Int, val delay:Float, val effect:String, val slow:Int=0, val pierce:Int=0) {
-    ARCHER("Ястреб",0,Branch.PIERCE,60,11,252,.49f,"Стрела пробивает две цели",pierce=1),
-    CROSSBOW("Баллиста",1,Branch.PIERCE,120,54,310,.92f,"Три цели в ряд, +50% по оркам",pierce=2),
-    TESLA("Тесла",2,Branch.SLOW,190,43,280,.72f,"Цепь на 3 цели, скорость −30%",30),
-    LASER("Гелиос",3,Branch.PIERCE,290,43,342,.18f,"Луч до 5 целей, урон растёт при нагреве",pierce=4),
-    SLINGER("Онагр",0,Branch.AREA,85,30,278,1.22f,"Взрыв, +50% по замедленным"),
-    FROST("Ледник",1,Branch.SLOW,105,24,258,1.05f,"Метель снижает скорость группы на 40%",40),
-    POISON("Миазма",1,Branch.AREA,135,17,267,.88f,"Ядовитое облако, ещё 4 удара ядом"),
-    PULSE("Резонатор",2,Branch.AREA,215,73,246,1.05f,"Кольцо бьёт всех вокруг башни"),
-    GRAVITY("Вихрь",3,Branch.SLOW,245,114,299,1.42f,"Отбрасывает группу, скорость −45%",45),
-    PLASMA("Сверхновая",3,Branch.AREA,310,280,354,1.4f,"Взрыв по сильнейшему, ×2 по големам"),
-    SNARE("Ловчий",0,Branch.SLOW,70,12,249,.93f,"Сеть снижает скорость группы на 30%",30),
-    RAIL("Рельсотрон",2,Branch.PIERCE,225,172,375,1.15f,"Сквозной разряд по четырём целям",pierce=3);
+enum class Tower(val titleId: Int, val era:Int, val role:Branch, val cost:Int, val damage:Int,
+                 val radius:Int, val delay:Float, val effectId: Int, val slow:Int=0, val pierce:Int=0) {
+    ARCHER(R.string.hawk,0,Branch.PIERCE,60,11,252,.49f,R.string.hawk_desc,pierce=1),
+    CROSSBOW(R.string.ballista,1,Branch.PIERCE,120,54,310,.92f,R.string.ballista_desc,pierce=2),
+    TESLA(R.string.tesla,2,Branch.SLOW,190,43,280,.72f,R.string.tesla_desc,30),
+    LASER(R.string.helios,3,Branch.PIERCE,290,43,342,.18f,R.string.helios_desc,pierce=4),
+    SLINGER(R.string.onager,0,Branch.AREA,85,30,278,1.22f,R.string.onager_desc),
+    FROST(R.string.glacier,1,Branch.SLOW,105,24,258,1.05f,R.string.glacier_desc,40),
+    POISON(R.string.miasma,1,Branch.AREA,135,17,267,.88f,R.string.miasma_desc),
+    PULSE(R.string.resonator,2,Branch.AREA,215,73,246,1.05f,R.string.resonator_desc),
+    GRAVITY(R.string.vortex,3,Branch.SLOW,245,114,299,1.42f,R.string.vortex_desc,45),
+    PLASMA(R.string.supernova,3,Branch.AREA,310,280,354,1.4f,R.string.supernova_desc),
+    SNARE(R.string.trapper,0,Branch.SLOW,70,12,249,.93f,R.string.trapper_desc,30),
+    RAIL(R.string.railgun,2,Branch.PIERCE,225,172,375,1.15f,R.string.railgun_desc,pierce=3);
 
     val sprite get() = 20 + ordinal
     val unlockWave get() = 1 + era * 4

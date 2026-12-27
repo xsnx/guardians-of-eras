@@ -87,7 +87,10 @@ class Art(res: Resources) {
         cubicTo(7f,-18f,24f,-5f,0f,11f)
         close()
     }
-    private val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
+    private val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG).apply {
+        textLocales = res.configuration.locales
+    }
+    fun updateTextLocales(res: Resources) { paint.textLocales = res.configuration.locales }
     private val titleFont = Typeface.create("serif", Typeface.BOLD)
     private val bold = Typeface.create("sans-serif-medium", Typeface.BOLD)
     private val regular = Typeface.create("sans-serif-medium", Typeface.NORMAL)

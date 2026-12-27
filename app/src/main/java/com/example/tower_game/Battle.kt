@@ -60,22 +60,22 @@ object Valley {
 
 // Keep the first four entries in save-file order.
 enum class Mob(val hp: Float, val speed: Float, val loss: Int, val reward: Int,
-               val title: String, val firstWave: Int, val effect: String, val tip: String) {
-    GOBLIN(1f, 164f, 1, 5, "Гоблин", 1, "Наступает в больших отрядах", "Бейте по площади на поворотах."),
-    FOX(.74f, 252f, 1, 5, "Лиса", 2, "На волнах с рывком бежит на 15% быстрее", "Замедлите стаю сетью Ловчего."),
-    ORC(2f, 131f, 2, 9, "Орк", 3, "Вдвое живучее гоблина", "Баллиста наносит оркам на 50% больше урона."),
-    GOLEM(10f, 107f, 5, 35, "Голем", 4, "Босс. Вихрь отбрасывает его на меньшее расстояние", "Сверхновая наносит големам двойной урон."),
-    BEETLE(1.55f, 151f, 2, 8, "Скарабей", 6, "Панцирь поглощает 30% урона от попаданий", "Навык пробития ослабляет панцирь. Стрелы и яд обходят его."),
-    WOLF(1.1f, 268f, 1, 7, "Ледяной волк", 11, "Замедления действуют вдвое слабее", "Цель «Быстрые» и приказ «Стужа» остановят стаю."),
-    SHAMAN(1.45f, 146f, 2, 9, "Шаман", 17, "Лечит ближайших союзников на 5% каждые 2 с", "Яд мешает шаману лечить и блокирует исцеление."),
-    TITAN(3.6f, 113f, 3, 14, "Огненный титан", 26, "Тяжёлая броня защищает от отбрасывания", "Каждый ранг пробития даёт ещё 5% урона по титану.")
+               val titleId: Int, val firstWave: Int, val effectId: Int, val tipId: Int) {
+    GOBLIN(1f, 164f, 1, 5, R.string.goblin, 1, R.string.goblin_desc, R.string.goblin_tip),
+    FOX(.74f, 252f, 1, 5, R.string.fox, 2, R.string.fox_desc, R.string.fox_tip),
+    ORC(2f, 131f, 2, 9, R.string.orc, 3, R.string.orc_desc, R.string.orc_tip),
+    GOLEM(10f, 107f, 5, 35, R.string.golem, 4, R.string.golem_desc, R.string.golem_tip),
+    BEETLE(1.55f, 151f, 2, 8, R.string.scarab, 6, R.string.scarab_desc, R.string.scarab_tip),
+    WOLF(1.1f, 268f, 1, 7, R.string.ice_wolf, 11, R.string.ice_wolf_desc, R.string.ice_wolf_tip),
+    SHAMAN(1.45f, 146f, 2, 9, R.string.shaman, 17, R.string.shaman_desc, R.string.shaman_tip),
+    TITAN(3.6f, 113f, 3, 14, R.string.fire_titan, 26, R.string.fire_titan_desc, R.string.fire_titan_tip)
 }
 
 // Ordinals correspond to the campaign counters stored in every save version.
-enum class Discovery(val title: String, val step: Int, val immediateCoins: Int = 0) {
-    POWER("Тактика", 15),
-    RANGE("Оптика", 10),
-    GOLD("Торговля", 20, 160)
+enum class Discovery(val titleId: Int, val step: Int, val immediateCoins: Int = 0) {
+    POWER(R.string.tactics, 15),
+    RANGE(R.string.optics, 10),
+    GOLD(R.string.trade, 20, 160)
 }
 
 class Enemy(val id: Int, val kind: Mob, val maxHp: Int, var hp: Int = maxHp, var distance: Float = 0f,
@@ -149,7 +149,7 @@ class Battle @JvmOverloads constructor(val field: Field = Field.VALLEY, val diff
         private set
     var failed = false
         private set
-    var lastReward = ""
+    var lastReward: WaveReward? = null
         private set
     private var healTimer = 2f
     val count get() = arrivals.size
@@ -267,7 +267,7 @@ class Battle @JvmOverloads constructor(val field: Field = Field.VALLEY, val diff
         if (phase != Phase.READY) return
         phase = Phase.FIGHT
         healTimer = 2f
-        lastReward = ""
+        lastReward = null
         timer = 0f
         forts.filterNotNull().forEach { it.cooldown = 0f; it.focus = -1 }
     }
@@ -355,11 +355,11 @@ class Battle @JvmOverloads constructor(val field: Field = Field.VALLEY, val diff
             val repair = min(MAX_LIVES-lives, success?.repair ?: 0)
             coins += payout
             lives += repair
-            lastReward = "+$payout монет" + when {
-                failed -> "  ·  Задача сорвана"
-                repair > 0 -> "  ·  Замок +$repair"
-                success != null -> "  ·  Задача выполнена"
-                else -> ""
+            lastReward = when {
+                failed -> WaveReward(payout,"failed")
+                repair > 0 -> WaveReward(payout,"repair",repair)
+                success != null -> WaveReward(payout,"done")
+                else -> WaveReward(payout)
             }
             objective = null
             failed = false
@@ -511,7 +511,7 @@ class Battle @JvmOverloads constructor(val field: Field = Field.VALLEY, val diff
             out.writeInt(objective?.ordinal ?: -1)
             out.writeBoolean(failed)
             out.writeFloat(healTimer)
-            out.writeUTF(lastReward)
+            out.writeUTF(lastReward?.encode().orEmpty())
             out.writeInt(field.ordinal)
             out.writeInt(order?.ordinal ?: -1)
             out.writeFloat(secondsLeft)
@@ -563,7 +563,7 @@ class Battle @JvmOverloads constructor(val field: Field = Field.VALLEY, val diff
                 objective = goal
                 failed = missed
                 healTimer = heal
-                lastReward = reward
+                lastReward = WaveReward.read(reward)
                 if (version >= 3) {
                     order = Order.entries.getOrNull(input.readInt())
                     secondsLeft = input.readFloat()
@@ -621,7 +621,7 @@ class Battle @JvmOverloads constructor(val field: Field = Field.VALLEY, val diff
                     wave++
                     spawned = 0
                     phase = Phase.DISCOVER
-                    lastReward = "Открыты волны $wave–$LAST_WAVE"
+                    lastReward = WaveReward(0,"extended")
                 }
             }
         }

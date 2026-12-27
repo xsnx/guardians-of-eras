@@ -4,15 +4,16 @@ package com.example.tower_game
 fun GameView.drawCatalog() = with(art) {
     val y=h/2-346f
     box(9f,y,382f,692f,19f,SLATE,INK,BRONZE,2f)
-    text("Арсенал",112f,y+29,24f,GOLD,title=true)
+    text(tr(R.string.arsenal),112f,y+29,24f,GOLD,title=true)
     sprite(10,253f,y+29,23f)
     text(game.coins.toString(),295f,y+29,17f,GOLD,maxW=53f)
     text("×",363f,y+27,28f)
     hit(339f,y,51f,55f) { back() }
-    for(role in Branch.entries) text(role.title,82f+118*role.ordinal,y+67,13f,role.color)
-    for((i,era) in eras.withIndex()) {
+    for(role in Branch.entries) text(role.title,82f+118*role.ordinal,y+67,13f,role.color,maxW=112f)
+    for(i in 0..3) {
+        val era=eraName(i)
         val row=y+92+i*114
-        text("$era   ·   с волны ${1+4*i}",200f,row,13f,if(i<=game.era) GOLD else MUTED)
+        text(tr(R.string.era_unlock, era, 1+4*i),200f,row,13f,if(i<=game.era) GOLD else MUTED)
         for(type in Tower.byEra.getValue(i)) {
             val x=26f+118*type.role.ordinal
             val active=type==catalogChoice
@@ -33,12 +34,12 @@ fun GameView.drawCatalog() = with(art) {
     val terrain=if(selected>=0) fort.terrain else Terrain.PLAIN
     val dmg=game.damage(fort,terrain)
     val range=game.range(fort,terrain)
-    text("Урон $dmg   ·   Радиус $range   ·   ${type.delay.toString().replace('.',',')} с",200f,y+584,14f,CREAM)
+    text(tr(R.string.tower_stats, dmg, range, seconds(type.delay)),200f,y+584,14f,CREAM)
     val label=when {
-        type.era>game.era -> "Откроется на волне ${type.unlockWave}"
-        type.cost>game.coins -> "Нужно ещё ${type.cost-game.coins} монет"
-        selected>=0 -> "Построить за ${type.cost}"
-        else -> "Выбрать площадку"
+        type.era>game.era -> tr(R.string.unlock_wave, type.unlockWave)
+        type.cost>game.coins -> tr(R.string.need_coins, coinsLabel(type.cost-game.coins))
+        selected>=0 -> tr(R.string.build_for, type.cost)
+        else -> tr(R.string.pick_site)
     }
     val canBuild=type.era<=game.era && type.cost<=game.coins
     button(30f,y+615,340f,54f,label,true,17f,canBuild)

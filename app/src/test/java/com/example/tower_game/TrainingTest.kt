@@ -190,7 +190,7 @@ class TrainingTest {
         assertTrue(painted.any { it.id==PAINTED_BASE+Tower.LASER.ordinal && it.hit>0f })
         val models=stage.actors(game,2f,emptyList(),false)
         assertTrue(models.any { it.id==HEAD+Tower.LASER.ordinal })
-        assertTrue(laser.attackText(game.condition).contains("7 целей"))
+        assertEquals(7, laser.pierce + 1)
     }
 
     @Test fun eachRankWeakensShellAndIncreasesDamageAgainstHeavyArmor() {

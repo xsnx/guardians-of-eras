@@ -2,6 +2,7 @@ package com.example.tower_game
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.content.res.Configuration
 import android.graphics.Canvas
 import android.graphics.RectF
 import android.util.Base64
@@ -11,21 +12,36 @@ import android.view.View
 import androidx.core.content.edit
 import kotlin.math.*
 
-enum class Menu { HOME, MAPS, NONE, PAUSE, RESTART, OVERWRITE, LOAD, HELP, SELL, CATALOG, ORDERS, SCOUT, GALLERY, UPGRADE, BONUSES }
+enum class Menu { HOME, LANGUAGE, MAPS, NONE, PAUSE, RESTART, OVERWRITE, LOAD, HELP, SELL, CATALOG, ORDERS, SCOUT, GALLERY, UPGRADE, BONUSES }
 private val Menu.confirmation get() = this == Menu.RESTART || this == Menu.OVERWRITE || this == Menu.LOAD
 data class Shot(val type: Tower, val origin: Point, val ground:Point, val target: Enemy, val impact: Point,
                 val radius: Float, var time: Float = 0f, val blast:Float=0f, val beam:Point?=null, val chill:Boolean=false)
 data class Pop(val pos: Point, val label: String, val escaped: Boolean, var time: Float = 0f)
 private class Hit(val bounds: RectF, val action: () -> Unit)
 
-class GameView(context: Context,private val world:KingdomView) : View(context), Events {
+class GameView(context: Context,private val world:KingdomView) : View(context), Events, GameLabels {
+    override var strings = Languages.resources(context)
+        private set
+
+    internal fun refreshLanguage() {
+        strings = Languages.resources(context)
+        art.updateTextLocales(strings)
+        hint = ""
+        invalidate()
+    }
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        refreshLanguage()
+    }
+
     private val stage = Stage()
     var skyTime = 0f
         private set
     internal val gallery = Gallery()
     private val prefs = context.getSharedPreferences("guardians", Context.MODE_PRIVATE)
     internal val sounds = Sounds(context).apply { enabled = prefs.getBoolean("sound", true) }
-    val art = Art(resources)
+    val art = Art(strings)
     var painted = prefs.getBoolean("painted", true)
         private set
 
@@ -34,7 +50,7 @@ class GameView(context: Context,private val world:KingdomView) : View(context), 
         prefs.edit { putBoolean("painted", painted) }
         stage.reset()
         menu = Menu.NONE
-        message(if (painted) "Рисованные башни" else "Объёмные башни")
+        message(if (painted) tr(R.string.art_on) else tr(R.string.models_on))
     }
     private fun readBattle(key: String) = runCatching {
         prefs.getString(key,null)?.let { Battle.load(Base64.decode(it,Base64.NO_WRAP)) }
@@ -75,6 +91,7 @@ class GameView(context: Context,private val world:KingdomView) : View(context), 
     val targetMode get() = if (confirmFrom == Menu.MAPS) chosenDifficulty else game.difficulty
     private var mapsFrom = Menu.HOME
     private var helpFrom = Menu.HOME
+    private var languageFrom = Menu.HOME
     var menu = Menu.HOME
         set(value) {
             justSaved = false
@@ -84,6 +101,7 @@ class GameView(context: Context,private val world:KingdomView) : View(context), 
                 Menu.SCOUT -> previewWave = game.wave
                 Menu.NONE -> lastFrame = 0L
                 Menu.HELP -> helpFrom = field
+                Menu.LANGUAGE -> languageFrom = field
                 Menu.HOME -> save()
                 Menu.PAUSE -> if (running) sounds.silence()
                 Menu.MAPS -> if (!field.confirmation) {
@@ -202,7 +220,7 @@ class GameView(context: Context,private val world:KingdomView) : View(context), 
     fun loadManually() {
         val snapshot = manualSave(targetMap, targetMode) ?: return
         enterBattle(snapshot.restore())
-        message("Загружена волна ${game.wave}")
+        message(tr(R.string.loaded_wave, game.wave))
     }
 
     fun active(value: Boolean) {
@@ -228,9 +246,9 @@ class GameView(context: Context,private val world:KingdomView) : View(context), 
         save()
         val total = game.bonusTotal(choice)
         message(when (choice) {
-            Discovery.POWER -> "Урон +$total% до конца похода"
-            Discovery.RANGE -> "Дальность +$total% до конца похода"
-            Discovery.GOLD -> "+${choice.immediateCoins} сейчас  ·  +$total монет за каждую волну"
+            Discovery.POWER -> tr(R.string.power_notice, total)
+            Discovery.RANGE -> tr(R.string.range_notice, total)
+            Discovery.GOLD -> tr(R.string.gold_notice, choice.immediateCoins, total)
         })
         sounds.play(Sfx.BUILD)
     }
@@ -269,6 +287,7 @@ class GameView(context: Context,private val world:KingdomView) : View(context), 
             menu == Menu.GALLERY -> menu = Menu.HOME
             menu == Menu.MAPS -> menu = mapsFrom
             menu == Menu.HELP -> menu = helpFrom
+            menu == Menu.LANGUAGE -> menu = languageFrom
             menu.confirmation -> menu = confirmFrom
             menu == Menu.UPGRADE && reassignment != null -> reassignment = null
             menu == Menu.SCOUT && scoutMob != null -> scoutMob = null
@@ -288,8 +307,8 @@ class GameView(context: Context,private val world:KingdomView) : View(context), 
 
     fun choose(type: Tower) {
         when {
-            type.era > game.era -> message("${type.title} • открытие на волне ${type.unlockWave}")
-            game.coins < type.cost -> message("Не хватает монет • нужно ещё ${type.cost - game.coins}")
+            type.era > game.era -> message(tr(R.string.locked_tower, type.title, type.unlockWave))
+            game.coins < type.cost -> message(tr(R.string.short_coins, type.cost - game.coins))
             selected >= 0 -> place(selected, type)
             else -> {
                 hint = ""
@@ -363,7 +382,7 @@ class GameView(context: Context,private val world:KingdomView) : View(context), 
                 // A fatal breach already triggered its alarm in removed().
                 if (game.phase != Phase.LOST) sounds.play(Sfx.ADVANCE)
                 clearSelection()
-                if (game.phase == Phase.READY) message(game.lastReward)
+                if (game.phase == Phase.READY) message(rewardLabel(game))
                 save()
                 break
             }
@@ -398,7 +417,12 @@ class GameView(context: Context,private val world:KingdomView) : View(context), 
         canvas.clipRect(0f,0f,400f,h)
         art.c = canvas
         hits.clear()
-        val background = if (menu.confirmation) confirmFrom else menu
+        val background = when {
+            menu.confirmation -> confirmFrom
+            menu == Menu.LANGUAGE -> languageFrom
+            menu == Menu.HELP -> helpFrom
+            else -> menu
+        }
         when {
             menu == Menu.GALLERY -> {
                 if (!gallery.illustrated) {
@@ -409,7 +433,7 @@ class GameView(context: Context,private val world:KingdomView) : View(context), 
                 }
                 drawGallery()
             }
-            background == Menu.HOME || menu == Menu.HELP && helpFrom == Menu.HOME -> {
+            background == Menu.HOME -> {
                 if (!painted) {
                     val distance = 623f + 15*sin(skyTime*.39f)
                     val tall=distance*h/400f
@@ -432,7 +456,7 @@ class GameView(context: Context,private val world:KingdomView) : View(context), 
                     mapPreview.set(0f, top, 400f, dock)
                     art.landscape(game.field, mapPreview)
                     art.box(100f,dock-53f,200f,36f,14f,NAVY,INK,GOLD)
-                    art.text("Загрузка карты…",200f,dock-35f,15f,GOLD)
+                    art.text(tr(R.string.loading_map),200f,dock-35f,15f,GOLD)
                     if (running) postInvalidateOnAnimation()
                 }
                 drawHeader()

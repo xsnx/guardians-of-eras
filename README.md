@@ -1,34 +1,43 @@
-# Стражи эпох · 1.0
+# Guardians of Eras
 
-Одиночная Tower Defense для Android. Защитите замок от 50 волн, проведите оборону через четыре эпохи и превратите стартового лучника в лазерную башню «Гелиос». Игра работает без сети.
+A single-player tower defense game for Android. Hold the castle through 50 waves, from the first archers to laser towers. Play offline on 12 maps with three difficulty levels.
 
-| Солнечный храм | Сражение | Древо навыков |
+| Sun Temple | Battle | Skill tree |
 |:---:|:---:|:---:|
-| ![Две дороги и башня у храма](docs/screenshots/temple.png) | ![Башни будущего защищают замок](docs/screenshots/battle.png) | ![Распределение пяти улучшений](docs/screenshots/skills.png) |
+| ![Two roads at the temple](docs/screenshots/temple.png) | ![Towers defending the castle](docs/screenshots/battle.png) | ![Five upgrades across three paths](docs/screenshots/skills.png) |
 
-## Первый поход
+## Language
 
-1. Откройте **Выбор карты**, выберите сложность и одну из 12 карт. Для знакомства с игрой подойдёт «Долина» с одной дорогой.
-2. Коснитесь свободной площадки, выберите башню и запустите волну. «Ловчий» замедляет врагов, а «Онагр» наносит замедленным целям на 50% больше урона.
-3. Откройте **Разведку**, чтобы увидеть состав следующего отряда. Во время боя можно один раз за волну отдать приказ.
-4. На волнах 5, 9 и 13 становятся доступны новые эпохи. Нажмите на башню и откройте **Эпохи**, чтобы сменить оружие с сохранением навыков. В разделе **Навыки** можно распределить пять улучшений между тремя ветками.
+The game follows the primary system language. English is the default when that language is unsupported. Tap the globe on the [home screen](docs/screenshots/home.png) or [pause screen](docs/screenshots/pause.png) to [pick a language](docs/screenshots/languages.png). Choose **System default** to follow the device again.
 
-[Руководство по картам, башням и волнам](docs/guide.md) · [Графика и галерея](docs/art.md)
+| Available languages | Android language codes |
+|---|---|
+| English, Русский, Español, Deutsch | `en`, `ru`, `es`, `de` |
+| Français, 简体中文, 日本語 | `fr`, `zh` (Simplified), `ja` |
 
-## Сохранение и перезапуск
+Regional variants use their base language. Android 13 and later share the selection with the system’s per-app language settings. Older devices keep the choice in the game. Changing the language keeps your campaign and manual saves.
 
-В [меню паузы](docs/screenshots/pause.png) и [главном меню](docs/screenshots/home.png) у начатого похода есть четыре действия.
+## Your first campaign
 
-- **Сохранить** запоминает текущий момент, даже в середине боя. При замене предыдущего ручного сохранения игра запрашивает подтверждение.
-- **Начать заново** возвращает на первую волну той же карты и сложности. [Перед перезапуском](docs/screenshots/restart.png) можно отменить действие. Ручное сохранение останется.
-- **Загрузить** возвращает башни, монеты, прочность замка, бонусы и врагов на момент ручного сохранения. После подтверждения оно заменит текущий прогресс этого похода.
-- **Продолжить** открывает текущий поход с учётом автосохранения.
+1. Open **Select map**, choose a difficulty and pick a [map](docs/screenshots/maps.png). Start with Valley for a single winding road.
+2. Tap a free site marked **+** and choose a tower. A Trapper slows the group, letting an Onager deal 50% extra damage.
+3. Check **Scout** before starting each wave. Choose an optional objective or inspect the enemy lanes. During combat, you can issue one order per wave.
+4. New ages unlock at waves 5, 9 and 13. Select a tower and open **Ages** to change its weapon without losing skills. Spend up to five upgrades across area damage, slowing and piercing.
 
-У каждой карты на каждой сложности есть одно ручное сохранение и одно автосохранение. Чтобы загрузить другой поход, откройте [выбор карты](docs/screenshots/maps.png), выберите сложность и карту, затем нажмите «Загрузить». Номер волны указан на кнопке.
+[Maps, towers and wave guide](docs/guide.md) · [Artwork and 3D rendering](docs/art.md)
 
-## Сборка
+## Saving a game
 
-Для запуска игры нужны Android 8.0 или новее и OpenGL ES 3.0. Для сборки установите JDK 25 и Android SDK Platform 37. Откройте корень проекта в Android Studio и выберите модуль `app`. Для запуска из терминала задайте `JAVA_HOME` и укажите путь к SDK через `ANDROID_HOME` или `sdk.dir` в локальном файле `local.properties`.
+Each map and difficulty has an autosave and an independent manual save. Open the pause menu or the home screen during a campaign.
+
+- **Save** records the current state, including enemies already on the road. Confirm before overwriting a different save.
+- **Continue** resumes the current campaign.
+- **Start over** returns to wave 1 on this map and difficulty. The [confirmation screen](docs/screenshots/restart.png) tells you whether a manual save will remain.
+- **Load** restores the manual save, replacing current progress. To load another campaign, select its map and difficulty first.
+
+## Build and test
+
+The game requires Android 8.0 or later and OpenGL ES 3.0. Use JDK 25 and Android SDK Platform 37 to build it. Open the project root in Android Studio and select the `app` module. For the command line, set `JAVA_HOME` and either `ANDROID_HOME` or `sdk.dir` in your local `local.properties`.
 
 **Windows PowerShell**
 
@@ -36,18 +45,18 @@
 .\gradlew.bat :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
 ```
 
-**Linux и macOS**
+**Linux and macOS**
 
 ```sh
 ./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
 ```
 
-Первой сборке нужен доступ к репозиториям зависимостей. Gradle создаст APK для тестирования в `app/build/outputs/apk/debug/app-debug.apk`. Чтобы установить его на подключённое устройство или эмулятор, запустите задачу `:app:installDebug`.
+The first build downloads dependencies. The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`. Run `:app:installDebug` to install it on a connected device, or `:app:connectedDebugAndroidTest` to run the device tests.
 
-## Исходный код
+## Project layout
 
-- [Симуляция боя](app/src/main/java/com/example/tower_game/Battle.kt) управляет врагами, атаками, наградами и состоянием похода. [Кампания](app/src/main/java/com/example/tower_game/Campaign.kt) задаёт условия волн и сложность.
-- [Арсенал](app/src/main/java/com/example/tower_game/Arsenal.kt) и [развитие башен](app/src/main/java/com/example/tower_game/Training.kt) определяют параметры оружия, смену эпох и навыки.
-- [Игровой экран](app/src/main/java/com/example/tower_game/GameView.kt) обрабатывает касания и управляет игровым циклом. [Ручное сохранение](app/src/main/java/com/example/tower_game/ManualSave.kt) хранит отдельную копию боя.
-- [Трёхмерная сцена](app/src/main/java/com/example/tower_game/Diorama.kt) использует OpenGL ES. [Аудиопоток](app/src/main/java/com/example/tower_game/GameAudioStream.kt) смешивает звуковые эффекты игры.
-- [Модульные тесты](app/src/test/java/com/example/tower_game) охватывают прохождение, экономику, совместимость сохранений, графику и звук.
+- [Battle simulation](app/src/main/java/com/example/tower_game/Battle.kt) handles movement, combat and rewards. [Campaign](app/src/main/java/com/example/tower_game/Campaign.kt) defines wave rules and difficulty.
+- [Arsenal](app/src/main/java/com/example/tower_game/Arsenal.kt) and [training](app/src/main/java/com/example/tower_game/Training.kt) handle weapons, age transitions and skills.
+- [GameView](app/src/main/java/com/example/tower_game/GameView.kt) handles input and the game loop. [ManualSave](app/src/main/java/com/example/tower_game/ManualSave.kt) stores independent snapshots.
+- [Language selection](app/src/main/java/com/example/tower_game/Language.kt) uses [English resources](app/src/main/res/values/strings.xml) and six localized resource directories. [Language tests](app/src/test/java/com/example/tower_game/LanguageTest.kt) check language fallback, reward migration and formatting placeholders.
+- [Diorama](app/src/main/java/com/example/tower_game/Diorama.kt) renders the 3D scene. [GameAudioStream](app/src/main/java/com/example/tower_game/GameAudioStream.kt) mixes sound effects and handles audio recovery.

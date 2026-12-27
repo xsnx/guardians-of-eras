@@ -17,9 +17,9 @@ fun GameView.drawScout() = with(art) {
     button(326f,y+16,42f,40f,"›",size=26f,enabled=wave < LAST_WAVE)
     if (!current) hit(23f,y+9,60f,54f) { previewWave-- }
     if (wave < LAST_WAVE) hit(317f,y+9,60f,54f) { previewWave++ }
-    val label = if (current) "РАЗВЕДКА" else "ПРОГНОЗ"
-    text("$label  ·  ${game.difficulty.title}  ·  Врагов ${group.size}",200f,y+21,12f,MUTED,maxW=236f)
-    text("Волна $wave из $LAST_WAVE",200f,y+44,21f,GOLD,title=true)
+    val label = if (current) tr(R.string.scout_label) else tr(R.string.forecast)
+    text(tr(R.string.scout_summary, label, game.difficulty.title, group.size),200f,y+21,12f,MUTED,maxW=236f)
+    text(tr(R.string.scout_wave, wave, LAST_WAVE),200f,y+44,21f,GOLD,title=true)
 
     if (shortcuts > 0) {
         for (target in 10..LAST_WAVE step 10) {
@@ -36,19 +36,19 @@ fun GameView.drawScout() = with(art) {
         val health = waveSpec(wave).health(selectedMob, game.difficulty)
         val reward = waveSpec(wave).bounty(selectedMob)
         text(selectedMob.title,200f,panel+13,16f,GOLD)
-        text("Здоровье $health   ·   Урон замку ${selectedMob.loss}   ·   +$reward мон.",200f,panel+34,13f,CREAM,maxW=322f)
+        text(tr(R.string.mob_stats, health, selectedMob.loss, reward),200f,panel+34,13f,CREAM,maxW=322f)
         text(selectedMob.effect,200f,panel+54,13f,CREAM,maxW=322f)
         text(selectedMob.tip,200f,panel+73,13f,MINT,maxW=322f)
         hit(32f,panel,336f,88f) { scoutMob = null }
     } else {
-        val boss = if (game.field.bossesAt(wave) == 1) "   •   Голем" else ""
-        text(condition.title + boss,200f,panel+19,17f,GOLD,maxW=320f)
+        val title = if (game.field.bossesAt(wave) == 1) tr(R.string.with_golem,condition.title) else condition.title
+        text(title,200f,panel+19,17f,GOLD,maxW=320f)
         text(condition.effect,200f,panel+45,14f,CREAM,maxW=320f)
         text(condition.tip,200f,panel+68,13f,MINT,light=true,maxW=320f)
     }
     if (extra > 0) {
-        val pace = if (game.field.rapidAssault(wave)) "Интервал выхода врагов меньше на 25%"
-            else "С 13-й волны враги выходят чаще"
+        val pace = if (game.field.rapidAssault(wave)) tr(R.string.rapid)
+            else tr(R.string.rapid_later)
         text(pace,200f,panel+95,13f,GOLD,maxW=320f)
     }
 
@@ -58,9 +58,9 @@ fun GameView.drawScout() = with(art) {
         val cy = panel + extra + if (lanes == 1) 160 else 128+lane*65
         box(32f,cy-28,336f,56f,10f,NAVY,INK,SLATE)
         val side = when {
-            game.field.fromTop(lane) -> "Сверху"
-            game.field.fromLeft(lane) -> "Слева"
-            else -> "Справа"
+            game.field.fromTop(lane) -> tr(R.string.top_lane)
+            game.field.fromLeft(lane) -> tr(R.string.left_lane)
+            else -> tr(R.string.right_lane)
         }
         text(side,68f,cy,14f,CREAM,maxW=60f)
         for ((i, mob) in enemies.withIndex()) {
@@ -77,16 +77,16 @@ fun GameView.drawScout() = with(art) {
             hit(x-step/2,cy-28,step,56f) { scoutMob = if (active) null else mob }
         }
     }
-    val hint = if (selectedMob == null) "Коснитесь врага, чтобы узнать его слабость"
-        else "Вернуться к условиям волны"
+    val hint = if (selectedMob == null) tr(R.string.tap_enemy)
+        else tr(R.string.wave_conditions)
     text(hint,200f,y+height-276,13f,GOLD,maxW=330f)
     if (selectedMob != null) hit(42f,y+height-290,316f,30f) { scoutMob = null }
     val caption = when {
-        !current -> "Задачу можно выбрать перед этой волной"
-        canChoose -> "Выберите одну задачу по желанию"
-        game.failed -> "Задача сорвана"
-        game.objective == null -> "Волна без дополнительной задачи"
-        else -> "Задача в работе"
+        !current -> tr(R.string.goal_later)
+        canChoose -> tr(R.string.choose_goal)
+        game.failed -> tr(R.string.goal_failed)
+        game.objective == null -> tr(R.string.no_goal)
+        else -> tr(R.string.goal_in_progress)
     }
     val bottom = y+height
     text(caption,200f,bottom-250,14f,if (game.failed && current) GOLD else CREAM,maxW=330f)
@@ -97,12 +97,12 @@ fun GameView.drawScout() = with(art) {
         box(32f,row,336f,49f,9f,if (selected) 0xff37594d.toInt() else NAVY,INK,accent,if (selected) 2f else 1f)
         oval(51f,row+24,8f,8f,if (selected) GOLD else MUTED,1.5f)
         if (selected) oval(51f,row+24,4.5f,4.5f,GOLD)
-        text(goal.title,140f,row+14,14f,if (selected) GOLD else CREAM)
-        text(goal.reward,301f,row+14,13f,MINT)
+        text(goal.title,140f,row+14,14f,if (selected) GOLD else CREAM,maxW=151f)
+        text(goal.reward,301f,row+14,13f,MINT,maxW=118f)
         text(goal.requirement,211f,row+34,12f,MUTED,light=true,maxW=284f)
         if (canChoose) hit(32f,row,336f,51f) { game.selectObjective(goal) }
     }
-    button(48f,bottom-58,304f,39f,if (current) "К игре" else "К текущей волне",true)
+    button(48f,bottom-58,304f,39f,if (current) tr(R.string.return_game) else tr(R.string.current_wave),true)
     hit(43f,bottom-64,314f,54f) {
         if (current) menu = Menu.NONE else previewWave = game.wave
     }

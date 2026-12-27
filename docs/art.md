@@ -1,29 +1,29 @@
-# Графика «Стражей эпох» 1.0
+# Guardians of Eras · Art and rendering
 
-[К проекту](../README.md) · [Исходные иллюстрации и запросы ImageGen](illustrations.md)
+[Project](../README.md) · [Illustrations and prompts](illustrations.md)
 
-## Два режима поля
+## Illustrated and 3D towers
 
-В [меню паузы](screenshots/pause.png) можно переключать рисованную и трёхмерную графику в любой момент похода.
+Use the [pause menu](screenshots/pause.png) to toggle between illustrated and 3D towers during a campaign. Both modes use the same paths, tower sites and combat rules.
 
-В [Illustrations.kt](../app/src/main/java/com/example/tower_game/Illustrations.kt) башни и окружение получают ячейки из двух атласов 4 × 3. Положение рисунка привязано к основанию постройки. [Stage.kt](../app/src/main/java/com/example/tower_game/Stage.kt) задаёт точку выстрела для каждого орудия. В рисованном режиме статичное изображение башни подсвечивается при атаке. В [режиме 3D](screenshots/towers-3d.png) поворачивается само орудие.
+[Illustrations.kt](../app/src/main/java/com/example/tower_game/Illustrations.kt) selects cells from two 4 × 3 atlases for the towers and landscape. Each illustration is anchored to its base. [Stage.kt](../app/src/main/java/com/example/tower_game/Stage.kt) sets the muzzle position for each weapon. Illustrated towers light up when they attack. In [3D mode](screenshots/towers-3d.png), the weapon rotates to track the target.
 
-[Шейдер теней](../app/src/main/res/raw/cast_shadow.glsl) учитывает прозрачные края рисунков. [Шейдер сцены](../app/src/main/res/raw/scene_frag.glsl) смешивает фактуры травы и камня вдоль дорог, а на движущихся моделях привязывает мазки к поверхности. Контур повторяет движение тела и конечностей. Оба режима используют одни маршруты и боевые параметры.
+The [shadow shader](../app/src/main/res/raw/cast_shadow.glsl) respects transparent edges. The [fragment shader](../app/src/main/res/raw/scene_frag.glsl) blends grass and stone along the roads and keeps brush textures attached to moving surfaces. The outline follows the body and limbs.
 
-## Модели и анимация
+## Models and animation
 
-Игра строит трёхмерные модели программно. [Sculpt.kt](../app/src/main/java/com/example/tower_game/Sculpt.kt) формирует треугольники, нормали и цвета. [Guardians.kt](../app/src/main/java/com/example/tower_game/Guardians.kt) задаёт детали противников и площадок, а [Kingdom.kt](../app/src/main/java/com/example/tower_game/Kingdom.kt) создаёт замок и окружение. Карты используют те же маршруты и места строительства, что и симуляция боя.
+[Sculpt.kt](../app/src/main/java/com/example/tower_game/Sculpt.kt) builds triangles, normals and colors. [Guardians.kt](../app/src/main/java/com/example/tower_game/Guardians.kt) and [Beasts.kt](../app/src/main/java/com/example/tower_game/Beasts.kt) define enemies. [Kingdom.kt](../app/src/main/java/com/example/tower_game/Kingdom.kt) builds the castle and scenery.
 
-[Bastions.kt](../app/src/main/java/com/example/tower_game/Bastions.kt) строит основания башен и боковые модули трёх веток. [Weapons.kt](../app/src/main/java/com/example/tower_game/Weapons.kt) формирует поворотные части и оружие. В галерее «База» показывает первый уровень, кнопки веток показывают шестой. В [Beasts.kt](../app/src/main/java/com/example/tower_game/Beasts.kt) описаны модели скарабея, волка, шамана и титана.
+[Bastions.kt](../app/src/main/java/com/example/tower_game/Bastions.kt) creates tower bases and side modules for the three paths. [Weapons.kt](../app/src/main/java/com/example/tower_game/Weapons.kt) builds the moving parts. Select Base in the gallery for a level 1 tower or choose a skill path to see its level 6 model.
 
-[Вершинный шейдер](../app/src/main/res/raw/scene_vert.glsl) анимирует шаги, оружие, кристаллы и флаги. [Фрагментный шейдер](../app/src/main/res/raw/scene_frag.glsl) рассчитывает освещение, тени, покрытие дорог и берег. [Небо](../app/src/main/res/raw/sunset.glsl) рисуется отдельно. Проекция в бою сохраняет соответствие точек касания и площадок при изменении масштаба.
+The [vertex shader](../app/src/main/res/raw/scene_vert.glsl) animates steps, weapons, crystals and flags. The game draws the [sky](../app/src/main/res/raw/sunset.glsl) separately. The camera projection keeps touch targets aligned with construction sites as you zoom.
 
-## Галерея
+## Gallery
 
-| Портрет ледяного волка | Объёмная модель |
+| Ice Wolf portrait | 3D model |
 |:---:|:---:|
-| ![Портрет](screenshots/wolf.png) | ![Волк в 3D](screenshots/wolf-3d.png) |
+| ![Ice Wolf](screenshots/wolf.png) | ![Rotatable Ice Wolf model](screenshots/wolf-3d.png) |
 
-В [Art.kt](../app/src/main/java/com/example/tower_game/Art.kt) для мелких значков загружаются уменьшенные копии атласов. Страницы галереи используют исходное разрешение. В [Gallery.kt](../app/src/main/java/com/example/tower_game/Gallery.kt) переключение между страницей с рисунком и вращаемой моделью не затрагивает настройки поля.
+[Art.kt](../app/src/main/java/com/example/tower_game/Art.kt) loads scaled atlases for icons and keeps the original resolution for the gallery. Switching views in [Gallery.kt](../app/src/main/java/com/example/tower_game/Gallery.kt) leaves the battle graphics setting unchanged.
 
-В [ресурсах приложения](../app/src/main/res/drawable-nodpi) находятся миниатюры 12 карт, обложка, значок замка и атласы. Интерфейс, подписи, индикаторы и часть эффектов игра рисует через Android Canvas.
+The [drawable resources](../app/src/main/res/drawable-nodpi) include twelve map previews, the cover, the castle icon and texture atlases. Android Canvas draws icons, labels, indicators and effects over the 3D scene.
