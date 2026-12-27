@@ -1,0 +1,34 @@
+# Android Studio, local SDK and build output
+.idea/
+*.iml
+.gradle/
+.kotlin/
+local.properties
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.apks
+*.log
+.DS_Store
+Thumbs.db
+
+# Local signing and credentials
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+key.properties
+keystore.properties
+signing.properties
+.env
+.env.*
+google-services.json
+
+# Local captures. Screenshots for the guide live in docs/screenshots/.
+/docs/*.png
+/docs/*.mp4
+/docs/legacy/
