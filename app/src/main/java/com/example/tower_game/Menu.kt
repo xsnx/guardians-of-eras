@@ -102,19 +102,22 @@ fun GameView.drawMaps() = with(art) {
     line(38f,24f,29f,33f,CREAM,3f)
     line(29f,33f,38f,42f,CREAM,3f)
     hit(0f,0f,64f,62f) { back() }
+    val gap = 6f
+    val tabWidth = (380f - gap * (Difficulty.entries.size - 1)) / Difficulty.entries.size
     for (mode in Difficulty.entries) {
-        val x = 10f + mode.ordinal * 129f
+        val x = 10f + mode.ordinal * (tabWidth + gap)
         val active = mode == chosenDifficulty
         val accent = when (mode) {
             Difficulty.EASY -> MINT
             Difficulty.NORMAL -> GOLD
             Difficulty.HARD -> 0xffff927c.toInt()
+            Difficulty.NIGHTMARE -> 0xffda99ff.toInt()
         }
-        box(x,59f,122f,37f,11f,INK)
-        box(x,56f,122f,37f,11f,if (active) accent else SLATE,
+        box(x,59f,tabWidth,37f,11f,INK)
+        box(x,56f,tabWidth,37f,11f,if (active) accent else SLATE,
             if (active) accent else NAVY,if (active) CREAM else BRONZE,1.4f)
-        text(mode.title,x+61,74f,16f,if (active) INK else CREAM,maxW=111f)
-        hit(x-3,54f,128f,44f) { chosenDifficulty = mode }
+        text(mode.title,x+tabWidth/2,74f,16f,if (active) INK else CREAM,maxW=tabWidth-10f)
+        hit(x-gap/2,54f,tabWidth+gap,44f) { chosenDifficulty = mode }
     }
     val mode = chosenDifficulty
     val finale = troopCount(LAST_WAVE, mode) + chosen.bossesAt(LAST_WAVE)

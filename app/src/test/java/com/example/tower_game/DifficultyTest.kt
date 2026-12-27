@@ -26,7 +26,13 @@ class DifficultyTest {
             }
             assertArrayEquals(game.save(), copy.save())
         }
-        assertEquals(36, keys.size)
+        assertEquals(48, keys.size)
+    }
+
+    @Test fun saveOrdinalsStayCompatibleWhenAddingNightmare() {
+        assertEquals(listOf(Difficulty.EASY, Difficulty.NORMAL, Difficulty.HARD, Difficulty.NIGHTMARE),
+            Difficulty.entries)
+        assertEquals("campaign.VALLEY.NIGHTMARE", Difficulty.NIGHTMARE.saveKey(Field.VALLEY))
     }
 
     @Test fun increasingDifficultyChangesRealHealthAndSpawnTimes() {
@@ -35,12 +41,14 @@ class DifficultyTest {
             g.tick(dt)
             assertEquals(waveSpec(1).health(Mob.GOBLIN, g.difficulty), g.enemies.single().hp)
         }
-        assertEquals(listOf(21,26,33), games.map { it.enemies.single().hp })
-        repeat(55) { games.forEach { it.tick(dt) } }
-        assertEquals(listOf(1,1,2), games.map { it.spawned })
+        assertEquals(listOf(21,26,33,42), games.map { it.enemies.single().hp })
+        repeat(44) { games.forEach { it.tick(dt) } }
+        assertEquals(listOf(1,1,1,2), games.map { it.spawned })
+        repeat(11) { games.forEach { it.tick(dt) } }
+        assertEquals(listOf(1,1,2,2), games.map { it.spawned })
         repeat(9) { games.forEach { it.tick(dt) } }
-        assertEquals(listOf(1,2,2), games.map { it.spawned })
-        assertEquals(listOf(67,76,85), Difficulty.entries.map { troopCount(50, it) })
+        assertEquals(listOf(1,2,2,2), games.map { it.spawned })
+        assertEquals(listOf(67,76,85,94), Difficulty.entries.map { troopCount(50, it) })
     }
 
     @Test fun everyRoadHasTheRightBossesAndSpecialistsAcrossAllModes() {

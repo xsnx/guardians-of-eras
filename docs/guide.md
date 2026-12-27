@@ -75,13 +75,16 @@ Goblins, foxes, orcs and golems are joined by four more enemy types. Inspect a p
 | 17 | Shaman | Heals nearby allies by 5% every 2 s | Poison blocks healing |
 | 26 | Fire Titan | Ignores knockback and costs 3 health at the gate | Invest in Piercing |
 
-| Difficulty | Enemy health | Spawn interval | Final wave | Storm Gates finale |
-|---|---|---|---|---|
-| Easy | 80% | 115% | 69 | 70 |
-| Normal | 100% | 100% | 78 | 79 |
-| Hard | 125% | 85% | 87 | 88 |
+| Difficulty | Enemy health | Spawn interval | Extra troops every 5 waves | Final wave | Storm Gates finale |
+|---|---|---|---|---|---|
+| Easy | 80% | 115% | +1 | 69 | 70 |
+| Normal | 100% | 100% | +2 | 78 | 79 |
+| Hard | 125% | 85% | +3 | 87 | 88 |
+| Nightmare | 160% | 70% | +4 | 96 | 97 |
 
-The first wave has nine goblins. Each wave adds one enemy and increases base health. From wave 6, every five waves add 1, 2 or 3 more enemies depending on difficulty. Extra wolves arrive from wave 31, scarabs from wave 36 and titans from wave 41.
+The first wave has nine goblins. Each wave adds one enemy and increases base health. Reinforcements accumulate from wave 6 onward. On Nightmare, wave 6 has four extra troops, wave 11 has eight and wave 50 has 36. The final wave counts include golems. Extra wolves arrive from wave 31, scarabs from wave 36 and titans from wave 41.
+
+**Nightmare tip for Valley** — Place Hawks near the bends. Once the Future age opens on wave 13, turn them into Helios towers. They keep their Piercing ranks and can hit several enemies in the tightly packed final wave.
 
 ## Maps
 

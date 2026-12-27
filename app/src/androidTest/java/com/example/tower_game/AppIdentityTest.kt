@@ -28,6 +28,9 @@ class AppIdentityTest {
                 assertFalse(tr(R.string.wave_counter, 28, 50).contains("%"))
                 assertTrue(tr(R.string.bonus_damage, 15).contains("15%"))
                 assertTrue(tr(R.string.difficulty_stats, 125, 85, 88).contains("85%"))
+                val modes = Difficulty.entries.map { it.title }
+                assertTrue(modes.all { it.isNotBlank() })
+                assertEquals(4, modes.distinct().size)
                 assertTrue(coinsLabel(21).contains("21"))
                 for (tower in Tower.entries) {
                     assertTrue(tower.title.isNotBlank())

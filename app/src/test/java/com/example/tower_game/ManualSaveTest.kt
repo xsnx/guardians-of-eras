@@ -15,7 +15,7 @@ class ManualSaveTest {
             val copy = ManualSave.read(snapshot.encoded, field, mode)!!
             assertArrayEquals(game.save(), copy.restore().save())
         }
-        assertEquals(72, keys.size)
+        assertEquals(96, keys.size)
     }
 
     @Test fun midWaveSnapshotSurvivesReplayingAndRestarting() {

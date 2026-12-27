@@ -71,6 +71,9 @@ class RegionTest {
                 val type = listOf(Tower.ARCHER,Tower.CROSSBOW,Tower.TESLA,Tower.LASER)[game.era]
                 for (i in slots.take(if (game.era == 3) slots.size else 3+game.era*2)) {
                     if (game.forts[i] == null) game.build(i,type)
+                    // Keep the opening choke points useful against Nightmare's late waves.
+                    if (difficulty == Difficulty.NIGHTMARE && type == Tower.LASER &&
+                        game.forts[i]?.type == Tower.ARCHER) game.evolve(i, Tower.LASER)
                 }
                 // Spend late-wave income on stronger towers as more titans arrive.
                 val upgrades = when {

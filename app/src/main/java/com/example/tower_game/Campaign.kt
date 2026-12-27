@@ -32,7 +32,8 @@ enum class Objective(val titleId: Int, val requirementId: Int, val coins: Int, v
 enum class Difficulty(val titleId: Int, val hpPercent: Int, val gapPercent: Int, val reinforcements: Int) {
     EASY(R.string.easy, 80, 115, 1),
     NORMAL(R.string.normal, 100, 100, 2),
-    HARD(R.string.hard, 125, 85, 3);
+    HARD(R.string.hard, 125, 85, 3),
+    NIGHTMARE(R.string.nightmare, 160, 70, 4);
 
     fun saveKey(field: Field) = "campaign.${field.name}" + if (this == NORMAL) "" else ".$name"
 }

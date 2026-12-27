@@ -12,8 +12,8 @@ android {
         applicationId = "com.example.tower_game"
         minSdk = 26
         targetSdk = 37
-        versionCode = 20 // Must also upgrade locally distributed builds through code 19.
-        versionName = "1.1"
+        versionCode = 21
+        versionName = "1.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

@@ -1,6 +1,6 @@
 # Guardians of Eras
 
-A single-player tower defense game for Android. Hold the castle through 50 waves, from the first archers to laser towers. Play offline on 12 maps with three difficulty levels.
+A single-player tower defense game for Android. Hold the castle through 50 waves, from the first archers to laser towers. Play offline on 12 maps and choose from four [difficulty levels](docs/guide.md#enemies-and-difficulty), from Easy to Nightmare.
 
 | Sun Temple | Battle | Skill tree |
 |:---:|:---:|:---:|
